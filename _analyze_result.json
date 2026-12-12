@@ -1,0 +1,1675 @@
+[
+ {
+  "file": "Assets/Scripts/HNgBTran/ChunkLevelGenerator.cs",
+  "guid": "a0ec75d484f2a6a448a42ef648fe0cc7",
+  "lines": 269,
+  "classes": [
+   [
+    "class",
+    "MapZone"
+   ],
+   [
+    "class",
+    "ChunkLevelGenerator"
+   ]
+  ],
+  "base0": "",
+  "guid_hits": [
+   "Assets\\Scenes\\MapEndGame.unity",
+   "Assets\\Scenes\\MapIce.unity",
+   "Assets\\Scenes\\MapLava.unity"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "MapZone": [],
+   "ChunkLevelGenerator": []
+  },
+  "git_last": "2026-07-16 58add8a"
+ },
+ {
+  "file": "Assets/Scripts/HNgBTran/LevelDesign/LevelDesignEnums.cs",
+  "guid": "1c9d3ee9221744d939cc339bb7a9452d",
+  "lines": 22,
+  "classes": [
+   [
+    "enum",
+    "ZoneType"
+   ],
+   [
+    "enum",
+    "TrapType"
+   ]
+  ],
+  "base0": "",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "ZoneType": [
+    "HNgBTran/LevelDesign/ScriptableObjects/ChunkDataSO.cs",
+    "HNgBTran/LevelDesign/ScriptableObjects/ZoneConfigSO.cs"
+   ],
+   "TrapType": [
+    "HNgBTran/ChunkLevelGenerator.cs",
+    "HNgBTran/LevelDesign/ScriptableObjects/ChunkDataSO.cs",
+    "HNgBTran/LevelDesign/ScriptableObjects/TrapConfigSO.cs"
+   ]
+  },
+  "git_last": "2026-07-16 a227ce6"
+ },
+ {
+  "file": "Assets/Scripts/HNgBTran/LevelDesign/ScriptableObjects/ChunkDataSO.cs",
+  "guid": "795b5333692804cd7bc8743de0586fef",
+  "lines": 17,
+  "classes": [
+   [
+    "class",
+    "ChunkDataSO"
+   ]
+  ],
+  "base0": "ScriptableObject // : ScriptableObject để Unity biết nó là một asset, không phải",
+  "guid_hits": [
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\None.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceLayerHitsTrap00.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceLayerHitsTrap01.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceLayerHitsTrap02.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceLayerHitsTrap03.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceMixTrap.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceMovingPillarTrap01.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceMovingPillarTrap02.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceNoTrap00.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceNoTrap01.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceNoTrap02.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IcePortal.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceSlowIceTrap01.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceSlowIceTrap02.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceSpikeTrap00.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceSpikeTrap01.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceSpikeTrap02.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Lava\\Chunk_LavaCannon00.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Lava\\Chunk_LavaFire00.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Lava\\Chunk_LavaFixedSpike00.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Lava\\Chunk_LavaFixedSpike01.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Lava\\Chunk_LavaMix00.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Lava\\Chunk_LavaMix01.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Lava\\Chunk_LavaMovingPillar00.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Lava\\Chunk_LavaNoTrap00.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Lava\\Chunk_LavaNoTrap01.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Lava\\Chunk_LavaNoTrap02.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Lava\\Chunk_LavaNoTrap03.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Lava\\Chunk_LavaPortal.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Lava\\Chunk_LavaSaw00.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Lava\\Chunk_LavaSaw01.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Lava\\Chunk_LavaSaw02.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Old\\Chunk_IceA.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Old\\Chunk_IceB.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Old\\Chunk_IceC.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Old\\Chunk_IceD.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Old\\Chunk_IceE.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Plain\\Chunk_PlainCannon00.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Plain\\Chunk_PlainCannon01.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Plain\\Chunk_PlainFixedStrike00.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Plain\\Chunk_PlainFixedStrike01.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Plain\\Chunk_PlainMix.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Plain\\Chunk_PlainNoTrap00.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Plain\\Chunk_PlainNoTrap01.asset"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "ChunkDataSO": [
+    "HNgBTran/ChunkLevelGenerator.cs",
+    "HNgBTran/LevelDesign/ScriptableObjects/ZoneConfigSO.cs"
+   ]
+  },
+  "git_last": "2026-07-16 a227ce6"
+ },
+ {
+  "file": "Assets/Scripts/HNgBTran/LevelDesign/ScriptableObjects/LevelProgressionSO.cs",
+  "guid": "1ec80e46dd690468b9059578d3729f07",
+  "lines": 10,
+  "classes": [
+   [
+    "class",
+    "LevelProgressionSO"
+   ]
+  ],
+  "base0": "ScriptableObject",
+  "guid_hits": [
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\LevelProgression_Main.asset"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "LevelProgressionSO": []
+  },
+  "git_last": "2026-07-16 a227ce6"
+ },
+ {
+  "file": "Assets/Scripts/HNgBTran/LevelDesign/ScriptableObjects/TrapConfigSO.cs",
+  "guid": "b1f652c4a4aeb49dc9d92335fbbbbbf8",
+  "lines": 13,
+  "classes": [
+   [
+    "class",
+    "TrapConfigSO"
+   ]
+  ],
+  "base0": "ScriptableObject",
+  "guid_hits": [
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\TrapData\\Trap_Bomb.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\TrapData\\Trap_Cannon.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\TrapData\\Trap_IceBridge.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\TrapData\\Trap_IceLayerHit.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\TrapData\\Trap_MovingPillar.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\TrapData\\Trap_SlowIce.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\TrapData\\Trap_Snowfall.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\TrapData\\Trap_Spike.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\TrapData\\Trap_Wind.asset"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "TrapConfigSO": [
+    "HNgBTran/Traps/IceLayerHitTrap.cs",
+    "HNgBTran/Traps/MovingPillarTrap.cs",
+    "HNgBTran/Traps/SlowZoneHandler.cs"
+   ]
+  },
+  "git_last": "2026-07-16 a227ce6"
+ },
+ {
+  "file": "Assets/Scripts/HNgBTran/LevelDesign/ScriptableObjects/ZoneConfigSO.cs",
+  "guid": "5094df623171441e6ade41c301d99060",
+  "lines": 15,
+  "classes": [
+   [
+    "class",
+    "ZoneConfigSO"
+   ]
+  ],
+  "base0": "ScriptableObject",
+  "guid_hits": [
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ZoneData\\None.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ZoneData\\Zone_IcePortal.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ZoneData\\Zone_IcyZone.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ZoneData\\Zone_LavaPortal.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ZoneData\\Zone_LavaZone.asset",
+   "Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ZoneData\\Zone_PlainsZone.asset"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "ZoneConfigSO": [
+    "HNgBTran/ChunkLevelGenerator.cs",
+    "HNgBTran/LevelDesign/ScriptableObjects/LevelProgressionSO.cs"
+   ]
+  },
+  "git_last": "2026-07-16 a227ce6"
+ },
+ {
+  "file": "Assets/Scripts/HNgBTran/ObstacleHandler.cs",
+  "guid": "279cb6bcceb569f46beeee1c7c403d83",
+  "lines": 87,
+  "classes": [
+   [
+    "class",
+    "ObstacleHandler"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\Player.prefab",
+   "Assets\\Prefabs\\VitTroi_0.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "ObstacleHandler": [
+    "HNgBTran/Traps/CannonBullet.cs",
+    "HNgBTran/Traps/ObstacleKnockback.cs",
+    "HNgBTran/Traps/TornadoTrap.cs",
+    "Managers/PlayerCollision.cs"
+   ]
+  },
+  "git_last": "2026-07-16 3ebf714"
+ },
+ {
+  "file": "Assets/Scripts/HNgBTran/PlayerController_Bird_States.cs",
+  "guid": "79db23459aafc5e4fa9d516779fe7aad",
+  "lines": 202,
+  "classes": [
+   [
+    "enum",
+    "MoveState"
+   ],
+   [
+    "class",
+    "PlayerController_Bird_States"
+   ]
+  ],
+  "base0": "",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "MoveState": [],
+   "PlayerController_Bird_States": []
+  },
+  "git_last": "2026-06-14 5e96a8b"
+ },
+ {
+  "file": "Assets/Scripts/HNgBTran/Traps/BombTrap.cs",
+  "guid": "aaf7db644701e42f5ac16ce145a30f58",
+  "lines": 41,
+  "classes": [
+   [
+    "class",
+    "BombTrap"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\Traps\\Bomb\\Bomb.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "BombTrap": [
+    "Huy/GameAudioH.cs"
+   ]
+  },
+  "git_last": "2026-07-16 3ebf714"
+ },
+ {
+  "file": "Assets/Scripts/HNgBTran/Traps/CannonBullet.cs",
+  "guid": "b41f69632cbce4e4c9540afefc098a7c",
+  "lines": 33,
+  "classes": [
+   [
+    "class",
+    "CannonBullet"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\Traps\\Cannon\\Bullet.prefab",
+   "Assets\\Prefabs\\Traps\\Cannon\\BulletDown.prefab",
+   "Assets\\Prefabs\\Traps\\Cannon\\BulletTop.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "CannonBullet": [
+    "HNgBTran/Traps/CannonShooter.cs",
+    "Huy/GameAudioH.cs"
+   ]
+  },
+  "git_last": "2026-07-16 a227ce6"
+ },
+ {
+  "file": "Assets/Scripts/HNgBTran/Traps/CannonShooter.cs",
+  "guid": "2c93aaae866c445b18625ae6011f7712",
+  "lines": 33,
+  "classes": [
+   [
+    "class",
+    "CannonShooter"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\Traps\\Cannon\\Cannon.prefab",
+   "Assets\\Prefabs\\Traps\\Cannon\\CannonNoLeg.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "CannonShooter": [
+    "Huy/GameAudioH.cs"
+   ]
+  },
+  "git_last": "2026-07-16 a227ce6"
+ },
+ {
+  "file": "Assets/Scripts/HNgBTran/Traps/IceLayerHitTrap.cs",
+  "guid": "1c58402796c0042588aed2d51eb6fbb9",
+  "lines": 49,
+  "classes": [
+   [
+    "class",
+    "IceLayerHitTrap"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\Traps\\IceLayerHit\\Trap_IceLayerHit01.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "IceLayerHitTrap": [
+    "Huy/GameAudioH.cs"
+   ]
+  },
+  "git_last": "2026-07-15 f0f343d"
+ },
+ {
+  "file": "Assets/Scripts/HNgBTran/Traps/LightningTrap.cs",
+  "guid": "8cd9bd3ed1bd049c3934f2746a9afadf",
+  "lines": 60,
+  "classes": [
+   [
+    "class",
+    "LightningTrap"
+   ],
+   [
+    "enum",
+    "Phase"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\Traps\\Thunder\\Thunder.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "LightningTrap": [],
+   "Phase": [
+    "Lợi/BossAI.cs",
+    "Lợi/BossAI2.cs"
+   ]
+  },
+  "git_last": "2026-07-16 58add8a"
+ },
+ {
+  "file": "Assets/Scripts/HNgBTran/Traps/MovingPillarTrap.cs",
+  "guid": "445b6eab88dd64ac78a2b6878ae1b00b",
+  "lines": 26,
+  "classes": [
+   [
+    "class",
+    "MovingPillarTrap"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\Traps\\MovingPillar\\Trap_MovingPillar.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "MovingPillarTrap": []
+  },
+  "git_last": "2026-07-16 58add8a"
+ },
+ {
+  "file": "Assets/Scripts/HNgBTran/Traps/ObstacleKnockback.cs",
+  "guid": "010218c931bae4490ab69114a925ba23",
+  "lines": 7,
+  "classes": [
+   [
+    "class",
+    "ObstacleKnockback"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\Traps\\Bomb\\Bomb.prefab",
+   "Assets\\Prefabs\\Traps\\Cannon\\Bullet.prefab",
+   "Assets\\Prefabs\\Traps\\Cannon\\BulletDown.prefab",
+   "Assets\\Prefabs\\Traps\\Cannon\\BulletTop.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "ObstacleKnockback": [
+    "HNgBTran/ObstacleHandler.cs"
+   ]
+  },
+  "git_last": "2026-07-16 3ebf714"
+ },
+ {
+  "file": "Assets/Scripts/HNgBTran/Traps/ScreenEffects.cs",
+  "guid": "0ae8f492d4c784be9854e4e043e30e5a",
+  "lines": 79,
+  "classes": [
+   [
+    "class",
+    "ScreenEffects"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\Traps\\Bomb\\Flash.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "ScreenEffects": [
+    "HNgBTran/Traps/BombTrap.cs"
+   ]
+  },
+  "git_last": "2026-07-16 3ebf714"
+ },
+ {
+  "file": "Assets/Scripts/HNgBTran/Traps/SlowZoneHandler.cs",
+  "guid": "8841e09546e3049beab396812c6f6a11",
+  "lines": 45,
+  "classes": [
+   [
+    "class",
+    "SlowZoneHandler"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\VitTroi_0.prefab",
+   "Assets\\Scenes\\MapEndGame.unity"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "SlowZoneHandler": [
+    "HNgBTran/Traps/IceLayerHitTrap.cs"
+   ]
+  },
+  "git_last": "2026-07-15 f0f343d"
+ },
+ {
+  "file": "Assets/Scripts/HNgBTran/Traps/TornadoTrap.cs",
+  "guid": "fe2e1509837f54de7887dd7778e4203f",
+  "lines": 27,
+  "classes": [
+   [
+    "class",
+    "TornadoTrap"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\Plain\\PlainNoTrap01.prefab",
+   "Assets\\Prefabs\\Traps\\Tornado\\Tornado.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "TornadoTrap": []
+  },
+  "git_last": "2026-07-16 58add8a"
+ },
+ {
+  "file": "Assets/Scripts/Huy/BossWinWatcherH.cs",
+  "guid": "6dfa3ab66cf17374dbe9745095146af8",
+  "lines": 224,
+  "classes": [],
+  "base0": "",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {},
+  "git_last": "2026-07-16 e925cdf"
+ },
+ {
+  "file": "Assets/Scripts/Huy/EnemyDamage.cs",
+  "guid": "4d67df3ad9fbdbc44b86b16b9c3fe5e8",
+  "lines": 29,
+  "classes": [],
+  "base0": "",
+  "guid_hits": [
+   "Assets\\Prefabs\\Enemy_Bat.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {},
+  "git_last": "2026-07-16 e925cdf"
+ },
+ {
+  "file": "Assets/Scripts/Huy/EnemyFly.cs",
+  "guid": "de8e032b6b81df14b9846448d4e01df1",
+  "lines": 23,
+  "classes": [
+   [
+    "class",
+    "EnemyFly"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\Enemy_Bat.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "EnemyFly": []
+  },
+  "git_last": "2026-06-18 22945c8"
+ },
+ {
+  "file": "Assets/Scripts/Huy/GameAudioH.cs",
+  "guid": "92be123a3035d664ba21c1570d935cdf",
+  "lines": 793,
+  "classes": [
+   [
+    "class",
+    "GameAudioH"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\GameAudio Boss.prefab",
+   "Assets\\Prefabs\\GameAudio Map_1.prefab",
+   "Assets\\Prefabs\\GameAudio Map_2.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "GameAudioH": [
+    "Lợi/Door.cs"
+   ]
+  },
+  "git_last": "2026-07-16 cd413b3"
+ },
+ {
+  "file": "Assets/Scripts/Huy/GameUIButtonH.cs",
+  "guid": "f399ecc89e162ca4dadfdc470862cb83",
+  "lines": 36,
+  "classes": [
+   [
+    "class",
+    "GameUIButtonH"
+   ],
+   [
+    "enum",
+    "ActionType"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "GameUIButtonH": [],
+   "ActionType": []
+  },
+  "git_last": "2026-07-09 91cffc7"
+ },
+ {
+  "file": "Assets/Scripts/Huy/GameUIH.cs",
+  "guid": "0f8c20fca6f147129f797c8414a8136d",
+  "lines": 105,
+  "classes": [
+   [
+    "class",
+    "GameUIH"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "GameUIH": [
+    "Huy/BossWinWatcherH.cs",
+    "Huy/GameUIButtonH.cs",
+    "Managers/GameManager.cs"
+   ]
+  },
+  "git_last": "2026-07-09 91cffc7"
+ },
+ {
+  "file": "Assets/Scripts/Huy/PlayerInputAction.cs",
+  "guid": "0e4cfc1216e89ae44b489dd7954b385a",
+  "lines": 396,
+  "classes": [
+   [
+    "struct",
+    "PlayerActions"
+   ],
+   [
+    "interface",
+    "IPlayerActions"
+   ]
+  ],
+  "base0": "",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "PlayerActions": [],
+   "IPlayerActions": []
+  },
+  "git_last": "2026-06-18 22945c8"
+ },
+ {
+  "file": "Assets/Scripts/Huy/RandomEnable.cs",
+  "guid": "e4294b58842a45c4eb0788c8a2a8abe7",
+  "lines": 20,
+  "classes": [
+   [
+    "class",
+    "RandomEnable"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "RandomEnable": []
+  },
+  "git_last": "2026-06-18 22945c8"
+ },
+ {
+  "file": "Assets/Scripts/Lợi/BossAI.cs",
+  "guid": "81680bfa4929848468cce2e8f2a59393",
+  "lines": 428,
+  "classes": [
+   [
+    "class",
+    "BossAI"
+   ]
+  ],
+  "base0": "BossBase",
+  "guid_hits": [
+   "Assets\\Prefabs\\Boss.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "BossAI": [
+    "Huy/BossWinWatcherH.cs",
+    "Huy/GameAudioH.cs",
+    "Lợi/Door.cs"
+   ]
+  },
+  "git_last": "2026-07-17 d6e72ea"
+ },
+ {
+  "file": "Assets/Scripts/Lợi/BossAI2.cs",
+  "guid": "28e1aec9284f82b4dbf1a5fa7eeebf42",
+  "lines": 596,
+  "classes": [
+   [
+    "class",
+    "BossAI2"
+   ]
+  ],
+  "base0": "BossBase",
+  "guid_hits": [
+   "Assets\\Prefabs\\Boss2.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "BossAI2": [
+    "Huy/BossWinWatcherH.cs",
+    "Huy/GameAudioH.cs",
+    "Lợi/Door.cs"
+   ]
+  },
+  "git_last": "2026-07-17 d6e72ea"
+ },
+ {
+  "file": "Assets/Scripts/Lợi/BossBase.cs",
+  "guid": "a7c51890c3f68fb4d93ca714b091de94",
+  "lines": 6,
+  "classes": [
+   [
+    "class",
+    "BossBase"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "BossBase": [
+    "Lợi/BossAI.cs",
+    "Lợi/BossAI2.cs",
+    "Lợi/LoiPlayer.cs"
+   ]
+  },
+  "git_last": "2026-07-17 d6e72ea"
+ },
+ {
+  "file": "Assets/Scripts/Lợi/BossMovement.cs",
+  "guid": "9caf1479800076b4c822743329455312",
+  "lines": 23,
+  "classes": [
+   [
+    "class",
+    "BossMovement"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "BossMovement": []
+  },
+  "git_last": "2026-06-29 123f1cd"
+ },
+ {
+  "file": "Assets/Scripts/Lợi/Door.cs",
+  "guid": "ec23d3fb8e147c744974e797809f11cb",
+  "lines": 79,
+  "classes": [
+   [
+    "class",
+    "Door"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\congGame.prefab",
+   "Assets\\Prefabs\\Door.prefab",
+   "Assets\\Prefabs\\Lava\\LavaPortal.prefab",
+   "Assets\\Scenes\\BossFireScenes.unity",
+   "Assets\\Scenes\\BossGolemScene.unity"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "Door": [
+    "Managers/PlayerCollision.cs"
+   ]
+  },
+  "git_last": "2026-07-17 9a3479a"
+ },
+ {
+  "file": "Assets/Scripts/Lợi/Enemy.cs",
+  "guid": "855e6208312353d45aad04cfa62320ac",
+  "lines": 284,
+  "classes": [
+   [
+    "class",
+    "Enemy"
+   ],
+   [
+    "enum",
+    "State"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\Enemy.prefab",
+   "Assets\\Prefabs\\Skeleton.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "Enemy": [
+    "Lợi/BossAI.cs",
+    "Lợi/EnemyStomp.cs",
+    "Lợi/LoiPlayer.cs",
+    "Lợi/Projectile.cs",
+    "Managers/PlayerCollision.cs"
+   ],
+   "State": [
+    "HNgBTran/PlayerController_Bird_States.cs",
+    "Managers/LeaderboardDisplay.cs"
+   ]
+  },
+  "git_last": "2026-07-07 56bc274"
+ },
+ {
+  "file": "Assets/Scripts/Lợi/EnemyStomp.cs",
+  "guid": "c9c1097de12a4544f83a9c959747d45d",
+  "lines": 31,
+  "classes": [
+   [
+    "class",
+    "EnemyStomp"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\Enemy.prefab",
+   "Assets\\Prefabs\\Skeleton.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "EnemyStomp": []
+  },
+  "git_last": "2026-06-19 bf559f1"
+ },
+ {
+  "file": "Assets/Scripts/Lợi/FireBall.cs",
+  "guid": "b738118eb82ff0a41b7073554b18f963",
+  "lines": 40,
+  "classes": [
+   [
+    "class",
+    "FireBall"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\Fireball.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "FireBall": [
+    "Huy/GameAudioH.cs",
+    "Lợi/BossAI.cs",
+    "Lợi/BossAI2.cs"
+   ]
+  },
+  "git_last": "2026-07-16 7d29bc9"
+ },
+ {
+  "file": "Assets/Scripts/Lợi/FirePillar.cs",
+  "guid": "cb95e1895b2de4b4fae900c67b59abf9",
+  "lines": 19,
+  "classes": [
+   [
+    "class",
+    "FirePillar"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "FirePillar": []
+  },
+  "git_last": "2026-06-29 123f1cd"
+ },
+ {
+  "file": "Assets/Scripts/Lợi/LoiPlayer.cs",
+  "guid": "8d3f3dfaf0999e941a9b8631f73de7c9",
+  "lines": 411,
+  "classes": [
+   [
+    "class",
+    "LoiPlayer"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\Player.prefab",
+   "Assets\\Scenes\\MapEndGame.unity"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "LoiPlayer": [
+    "Huy/GameAudioH.cs",
+    "Lợi/BossAI.cs",
+    "Lợi/BossAI2.cs",
+    "Lợi/FireBall.cs",
+    "Lợi/SkillItem.cs",
+    "Managers/GameManager.cs"
+   ]
+  },
+  "git_last": "2026-07-17 0d2381a"
+ },
+ {
+  "file": "Assets/Scripts/Lợi/NPCPatrol.cs",
+  "guid": "8cba4f28990ac7246a1e7a98996c4dbd",
+  "lines": 101,
+  "classes": [
+   [
+    "class",
+    "NPCPatrol"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "NPCPatrol": []
+  },
+  "git_last": "2026-07-07 199ed77"
+ },
+ {
+  "file": "Assets/Scripts/Lợi/Projectile.cs",
+  "guid": "8e9ded28c0ee5f24296413eb9c597f2c",
+  "lines": 52,
+  "classes": [
+   [
+    "class",
+    "Projectile"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "Projectile": []
+  },
+  "git_last": "2026-07-08 9fb37b6"
+ },
+ {
+  "file": "Assets/Scripts/Lợi/SkillCooldown.cs",
+  "guid": "f60933bf42a274c44aa9cb5ddbe9b544",
+  "lines": 66,
+  "classes": [
+   [
+    "class",
+    "SkillCooldown"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\Canvas.prefab",
+   "Assets\\Scenes\\BossFireScenes.unity",
+   "Assets\\Scenes\\BossGolemScene.unity"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "SkillCooldown": [
+    "Lợi/LoiPlayer.cs"
+   ]
+  },
+  "git_last": "2026-06-29 123f1cd"
+ },
+ {
+  "file": "Assets/Scripts/Lợi/SkillItem.cs",
+  "guid": "49f895aad1a137340b6d8ab9e0559fb4",
+  "lines": 19,
+  "classes": [
+   [
+    "class",
+    "SkillItem"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\SkillItem_Dash.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "SkillItem": []
+  },
+  "git_last": "2026-06-29 123f1cd"
+ },
+ {
+  "file": "Assets/Scripts/Lợi/WarningLine.cs",
+  "guid": "4de21400068ea814faeffe4574f91f5b",
+  "lines": 29,
+  "classes": [
+   [
+    "class",
+    "WarningLine"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "WarningLine": []
+  },
+  "git_last": "2026-06-29 123f1cd"
+ },
+ {
+  "file": "Assets/Scripts/Managers/CursorUI.cs",
+  "guid": "a12c32a8b49aa4742a09a60a65a0ad30",
+  "lines": 50,
+  "classes": [
+   [
+    "class",
+    "CursorUI"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\UI\\Cursor.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "CursorUI": []
+  },
+  "git_last": ""
+ },
+ {
+  "file": "Assets/Scripts/Managers/DestroyObject.cs",
+  "guid": "2d70058a1a51ce14abdb08dd53cf9cf0",
+  "lines": 18,
+  "classes": [
+   [
+    "class",
+    "DestroyObject"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\VitReal.prefab",
+   "Assets\\Scenes\\MapEndGame.unity",
+   "Assets\\Scenes\\MapIce.unity",
+   "Assets\\Scenes\\MapLava.unity"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "DestroyObject": []
+  },
+  "git_last": ""
+ },
+ {
+  "file": "Assets/Scripts/Managers/GameManager.cs",
+  "guid": "d76e316d53f07c044856340b2210a7f3",
+  "lines": 218,
+  "classes": [
+   [
+    "class",
+    "GameManager"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Scenes\\BossFireScenes.unity",
+   "Assets\\Scenes\\BossGolemScene.unity",
+   "Assets\\Scenes\\MapEndGame.unity",
+   "Assets\\Scenes\\MapIce.unity",
+   "Assets\\Scenes\\MapLava.unity",
+   "Assets\\Scenes\\UI.unity"
+  ],
+  "guid_hits_recovery_only": [
+   "Assets\\_Recovery\\0.unity"
+  ],
+  "class_refs_in_other_cs": {
+   "GameManager": [
+    "Huy/BossWinWatcherH.cs",
+    "Huy/GameAudioH.cs",
+    "Huy/GameUIH.cs",
+    "Lợi/BossAI.cs",
+    "Lợi/BossAI2.cs",
+    "Lợi/Door.cs",
+    "Lợi/LoiPlayer.cs",
+    "Managers/HealthManager.cs",
+    "Managers/PlayerCollision.cs",
+    "Managers/SilverCoin.cs",
+    "Managers/win.cs",
+    "Thang/movementControl/RunAndFly.cs"
+   ]
+  },
+  "git_last": ""
+ },
+ {
+  "file": "Assets/Scripts/Managers/HealthManager.cs",
+  "guid": "633bf4dfcef357348900e05994f6dd16",
+  "lines": 81,
+  "classes": [
+   [
+    "class",
+    "HealthManager"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\Player.prefab",
+   "Assets\\Prefabs\\VitTroi_0.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "HealthManager": [
+    "HNgBTran/ObstacleHandler.cs",
+    "Huy/GameAudioH.cs",
+    "Lợi/LoiPlayer.cs",
+    "Thang/movementControl/RunAndFly.cs"
+   ]
+  },
+  "git_last": ""
+ },
+ {
+  "file": "Assets/Scripts/Managers/LeaderBoardManager.cs",
+  "guid": "2ef36015dbe47834782d327a72289bd8",
+  "lines": 100,
+  "classes": [
+   [
+    "class",
+    "LeaderboardManager"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\UI\\LeaderBoard_scoreSend.prefab",
+   "Assets\\Prefabs\\UI\\LoseCanvas.prefab",
+   "Assets\\Prefabs\\UI\\WinningCanvas.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "LeaderboardManager": []
+  },
+  "git_last": ""
+ },
+ {
+  "file": "Assets/Scripts/Managers/LeaderboardDisplay.cs",
+  "guid": "43a1f5d148d8c2d439b9db4aea32cee9",
+  "lines": 87,
+  "classes": [
+   [
+    "class",
+    "LeaderBoardDisplay"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\UI\\LeaderBoard_Display.prefab",
+   "Assets\\Scenes\\UI.unity"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "LeaderBoardDisplay": []
+  },
+  "git_last": ""
+ },
+ {
+  "file": "Assets/Scripts/Managers/OpenChest.cs",
+  "guid": "47ea55f9f68ee6e459ca88c53aa558eb",
+  "lines": 54,
+  "classes": [
+   [
+    "class",
+    "OpenChest"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "OpenChest": [
+    "Managers/PlayerCollision.cs"
+   ]
+  },
+  "git_last": ""
+ },
+ {
+  "file": "Assets/Scripts/Managers/PlayerCollision.cs",
+  "guid": "98a136d0902fd5e4bb7f7407daad21da",
+  "lines": 70,
+  "classes": [
+   [
+    "class",
+    "PlayerCollision"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\Player.prefab",
+   "Assets\\Prefabs\\VitTroi_0.prefab"
+  ],
+  "guid_hits_recovery_only": [
+   "Assets\\_Recovery\\0.unity"
+  ],
+  "class_refs_in_other_cs": {
+   "PlayerCollision": [
+    "HNgBTran/Traps/CannonBullet.cs",
+    "HNgBTran/Traps/TornadoTrap.cs"
+   ]
+  },
+  "git_last": ""
+ },
+ {
+  "file": "Assets/Scripts/Managers/ScoreHolder.cs",
+  "guid": "0d450de4a01b8984b9fa89a2c85acefa",
+  "lines": 20,
+  "classes": [
+   [
+    "class",
+    "ScoreHolder"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Scenes\\BossFireScenes.unity",
+   "Assets\\Scenes\\BossGolemScene.unity",
+   "Assets\\Scenes\\MapEndGame.unity",
+   "Assets\\Scenes\\MapIce.unity",
+   "Assets\\Scenes\\MapLava.unity",
+   "Assets\\Scenes\\UI.unity"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "ScoreHolder": [
+    "Managers/GameManager.cs"
+   ]
+  },
+  "git_last": ""
+ },
+ {
+  "file": "Assets/Scripts/Managers/SettingsMenu.cs",
+  "guid": "12d760ae10dbb97499ee2d909943dc0a",
+  "lines": 67,
+  "classes": [
+   [
+    "class",
+    "MinitSettings"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\UI\\SettingCanvas.prefab",
+   "Assets\\Scenes\\BossFireScenes.unity",
+   "Assets\\Scenes\\BossGolemScene.unity",
+   "Assets\\Scenes\\MapEndGame.unity",
+   "Assets\\Scenes\\MapIce.unity",
+   "Assets\\Scenes\\UI.unity"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "MinitSettings": []
+  },
+  "git_last": ""
+ },
+ {
+  "file": "Assets/Scripts/Managers/SilverCoin.cs",
+  "guid": "f0500cd4ebebbba4a83d8259e59eee08",
+  "lines": 54,
+  "classes": [
+   [
+    "class",
+    "SilverCoin"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\coin_small_silver_0.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "SilverCoin": []
+  },
+  "git_last": ""
+ },
+ {
+  "file": "Assets/Scripts/Managers/SimpleObjectPooler.cs",
+  "guid": "05f2aa2b31e7df14885138873f409721",
+  "lines": 44,
+  "classes": [
+   [
+    "class",
+    "SimpleObjectPooler"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Scenes\\MapEndGame.unity",
+   "Assets\\Scenes\\MapIce.unity",
+   "Assets\\Scenes\\MapLava.unity"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "SimpleObjectPooler": [
+    "Thang/movementControl/BirdControl.cs",
+    "Thang/movementControl/RunAndFly.cs"
+   ]
+  },
+  "git_last": ""
+ },
+ {
+  "file": "Assets/Scripts/Managers/ToggleBackgroundHider.cs",
+  "guid": "f125c09880fe4e749b0faf8b3a47ddd7",
+  "lines": 43,
+  "classes": [
+   [
+    "class",
+    "ToggleBackgroundHider"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\UI\\SettingCanvas.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "ToggleBackgroundHider": []
+  },
+  "git_last": ""
+ },
+ {
+  "file": "Assets/Scripts/Managers/TouchKiller.cs",
+  "guid": "4ad6636bfe04e5b41bd70288b309d784",
+  "lines": 17,
+  "classes": [
+   [
+    "class",
+    "TouchKiller"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "TouchKiller": []
+  },
+  "git_last": ""
+ },
+ {
+  "file": "Assets/Scripts/Managers/win.cs",
+  "guid": "5c8bdefd27f9e574986959733a2a2a86",
+  "lines": 14,
+  "classes": [
+   [
+    "class",
+    "win"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\charactersSpriteSheetsPixelArt\\6 Duck\\VitTroiReal.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "win": []
+  },
+  "git_last": ""
+ },
+ {
+  "file": "Assets/Scripts/Thang/movementControl/BackGroundControl.cs",
+  "guid": "86acdf7f9557f744da1c833d20976b94",
+  "lines": 65,
+  "classes": [
+   [
+    "class",
+    "BackGroundControl"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "BackGroundControl": []
+  },
+  "git_last": "2026-06-12 ee445ae"
+ },
+ {
+  "file": "Assets/Scripts/Thang/movementControl/BirdControl.cs",
+  "guid": "c8e539ad6854c624b881cbb590e708a6",
+  "lines": 118,
+  "classes": [
+   [
+    "class",
+    "BirdControl"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "BirdControl": []
+  },
+  "git_last": "2026-06-23 0ac1a3b"
+ },
+ {
+  "file": "Assets/Scripts/Thang/movementControl/Bullet.cs",
+  "guid": "5bc69041d6a81314cba84c4914ee6072",
+  "lines": 30,
+  "classes": [
+   [
+    "class",
+    "Bullet"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "Bullet": [
+    "HNgBTran/Traps/CannonShooter.cs",
+    "Managers/PlayerCollision.cs"
+   ]
+  },
+  "git_last": "2026-06-24 49327e6"
+ },
+ {
+  "file": "Assets/Scripts/Thang/movementControl/CameraFollow.cs",
+  "guid": "116a48170c9015644b6c75f11a602994",
+  "lines": 21,
+  "classes": [
+   [
+    "class",
+    "CameraFollow"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Scenes\\BossFireScenes.unity",
+   "Assets\\Scenes\\BossGolemScene.unity",
+   "Assets\\Scenes\\MapEndGame.unity"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "CameraFollow": [
+    "Managers/GameManager.cs"
+   ]
+  },
+  "git_last": "2026-07-16 e925cdf"
+ },
+ {
+  "file": "Assets/Scripts/Thang/movementControl/CameraMoveInde.cs",
+  "guid": "d2a549fc138b03c4ab673296cd526571",
+  "lines": 17,
+  "classes": [
+   [
+    "class",
+    "CameraMoveIndependent"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Scenes\\MapEndGame.unity",
+   "Assets\\Scenes\\MapIce.unity",
+   "Assets\\Scenes\\MapLava.unity"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "CameraMoveIndependent": [
+    "Managers/GameManager.cs"
+   ]
+  },
+  "git_last": "2026-07-07 00fc098"
+ },
+ {
+  "file": "Assets/Scripts/Thang/movementControl/DustEffect.cs",
+  "guid": "70697739aac939f45ad97e3ffff186a1",
+  "lines": 20,
+  "classes": [
+   [
+    "class",
+    "DustEffect"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\charactersSpriteSheetsPixelArt\\4 Effects\\RunningDustEffect.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "DustEffect": [
+    "Thang/movementControl/BirdControl.cs",
+    "Thang/movementControl/RunAndFly.cs"
+   ]
+  },
+  "git_last": "2026-06-14 5477149"
+ },
+ {
+  "file": "Assets/Scripts/Thang/movementControl/FlyRightToLeft.cs",
+  "guid": "45755fec60712004ba938975c9c4fc53",
+  "lines": 18,
+  "classes": [
+   [
+    "class",
+    "FlyRightToLeft"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\coin_gold.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "FlyRightToLeft": []
+  },
+  "git_last": "2026-06-11 994bd20"
+ },
+ {
+  "file": "Assets/Scripts/Thang/movementControl/MapSpawner.cs",
+  "guid": "a5b51232ce5ef904f914cafa2331c9d9",
+  "lines": 20,
+  "classes": [
+   [
+    "class",
+    "MapSpawner"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [
+   "Assets\\_Recovery\\0.unity"
+  ],
+  "class_refs_in_other_cs": {
+   "MapSpawner": []
+  },
+  "git_last": "2026-06-08 65c81f8"
+ },
+ {
+  "file": "Assets/Scripts/Thang/movementControl/NPC_Duck.cs",
+  "guid": "62572f36d27f3df40aea7c2df0f2092c",
+  "lines": 18,
+  "classes": [
+   [
+    "class",
+    "NPC_Duck"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\VitReal.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "NPC_Duck": []
+  },
+  "git_last": "2026-07-07 00fc098"
+ },
+ {
+  "file": "Assets/Scripts/Thang/movementControl/ObjectPooler.cs",
+  "guid": "84658cb5dfc301344ac25e65d7bc426c",
+  "lines": 73,
+  "classes": [
+   [
+    "class",
+    "ObjectPooler"
+   ],
+   [
+    "class",
+    "Pool"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [
+   "Assets\\_Recovery\\0.unity"
+  ],
+  "class_refs_in_other_cs": {
+   "ObjectPooler": [
+    "Thang/movementControl/MapSpawner.cs",
+    "Thang/movementControl/ObstacleMovement.cs"
+   ],
+   "Pool": [
+    "Thang/movementControl/ObstacleMovement.cs"
+   ]
+  },
+  "git_last": "2026-06-08 65c81f8"
+ },
+ {
+  "file": "Assets/Scripts/Thang/movementControl/ObstacleMovement.cs",
+  "guid": "8f9c4b581a0f0524eb269d3053d211d7",
+  "lines": 38,
+  "classes": [
+   [
+    "class",
+    "ObstacleMovement"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "ObstacleMovement": []
+  },
+  "git_last": "2026-06-08 65c81f8"
+ },
+ {
+  "file": "Assets/Scripts/Thang/movementControl/PlayerController.cs",
+  "guid": "ae59f0ec9e84c0a469531542d56047da",
+  "lines": 143,
+  "classes": [
+   [
+    "class",
+    "PlayerController"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [
+   "Assets\\_Recovery\\0.unity"
+  ],
+  "class_refs_in_other_cs": {
+   "PlayerController": [
+    "Thang/movementControl/BackGroundControl.cs"
+   ]
+  },
+  "git_last": "2026-06-11 994bd20"
+ },
+ {
+  "file": "Assets/Scripts/Thang/movementControl/PlayerControllerWorldShift.cs",
+  "guid": "01ee4f9c082b72e48a013b2414ac6276",
+  "lines": 62,
+  "classes": [
+   [
+    "class",
+    "PlayerWorldShiftController_NoLayer"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "PlayerWorldShiftController_NoLayer": []
+  },
+  "git_last": "2026-06-10 b4af81c"
+ },
+ {
+  "file": "Assets/Scripts/Thang/movementControl/PoolItem.cs",
+  "guid": "03bf1f61ddaf38d4cbba0fbf74e57610",
+  "lines": 7,
+  "classes": [
+   [
+    "class",
+    "PoolItem"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "PoolItem": [
+    "Thang/movementControl/ObjectPooler.cs",
+    "Thang/movementControl/ObstacleMovement.cs"
+   ]
+  },
+  "git_last": "2026-06-08 65c81f8"
+ },
+ {
+  "file": "Assets/Scripts/Thang/movementControl/RunAndFly.cs",
+  "guid": "2a3ccfff9c53129449d44b0bea13a96c",
+  "lines": 251,
+  "classes": [
+   [
+    "class",
+    "RunAndFly"
+   ]
+  ],
+  "base0": "MonoBehaviour",
+  "guid_hits": [
+   "Assets\\Prefabs\\VitTroi_0.prefab"
+  ],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "RunAndFly": [
+    "HNgBTran/Traps/IceLayerHitTrap.cs",
+    "HNgBTran/Traps/SlowZoneHandler.cs",
+    "Managers/GameManager.cs",
+    "Managers/HealthManager.cs"
+   ]
+  },
+  "git_last": "2026-07-16 826de58"
+ },
+ {
+  "file": "Assets/Scripts/Thang/movementControl/Tag.cs",
+  "guid": "de8ac01ae83f3b6429fce93b68905713",
+  "lines": 8,
+  "classes": [
+   [
+    "class",
+    "Tag"
+   ]
+  ],
+  "base0": "",
+  "guid_hits": [],
+  "guid_hits_recovery_only": [],
+  "class_refs_in_other_cs": {
+   "Tag": [
+    "Huy/BossWinWatcherH.cs",
+    "Managers/GameManager.cs",
+    "Managers/PlayerCollision.cs",
+    "Thang/movementControl/ObjectPooler.cs"
+   ]
+  },
+  "git_last": "2026-06-06 582135d"
+ }
+]

@@ -1,0 +1,453 @@
+﻿=== BUILD SCENES ===
+  Assets/Scenes/SampleScene.unity
+  Assets/Scenes/GameFinal/UI.unity
+  Assets/Scenes/GameFinal/MapIce.unity
+  Assets/Scenes/GameFinal/BossGolemScene.unity
+  Assets/Scenes/GameFinal/MapLava.unity
+  Assets/Scenes/GameFinal/BossFireScenes.unity
+  Assets/Scenes/GameFinal/MapEndGame.unity
+
+=== ALL SCENES ===
+  Assets\Boss\Effects\LiteFireEffect\Scene\Demo_FireBase.unity
+  Assets\Boss\Effects\LiteFireEffect\Scene\Demo_FireSkill.unity
+  Assets\Boss\Monster_D\demo_scene.unity
+  Assets\Scenes\BossFireScenes.unity
+  Assets\Scenes\BossGolemScene.unity
+  Assets\Scenes\MapEndGame.unity
+  Assets\Scenes\MapIce.unity
+  Assets\Scenes\MapLava.unity
+  Assets\Scenes\UI.unity
+  Assets\Settings\Scenes\URP2DSceneTemplate.unity
+  Assets\Skill_Icon\Demo\SKILL SET DEMO.unity
+  Assets\_Recovery\0.unity
+
+Total own cs: 72
+
+=== DETAIL (sorted by file) ===
+
+Assets/Scripts/HNgBTran/ChunkLevelGenerator.cs  [269 lines, git:2026-07-16 58add8a]
+  class: class MapZone, class ChunkLevelGenerator  base: 
+  GUID hits (3): ['Assets\\Scenes\\MapEndGame.unity', 'Assets\\Scenes\\MapIce.unity', 'Assets\\Scenes\\MapLava.unity']
+  class refs in other .cs (0 files): {'MapZone': [], 'ChunkLevelGenerator': []}
+
+Assets/Scripts/HNgBTran/LevelDesign/LevelDesignEnums.cs  [22 lines, git:2026-07-16 a227ce6]
+  class: enum ZoneType, enum TrapType  base: 
+  GUID hits (0): []
+  class refs in other .cs (5 files): {'ZoneType': ['HNgBTran/LevelDesign/ScriptableObjects/ChunkDataSO.cs', 'HNgBTran/LevelDesign/ScriptableObjects/ZoneConfigSO.cs'], 'TrapType': ['HNgBTran/ChunkLevelGenerator.cs', 'HNgBTran/LevelDesign/ScriptableObjects/ChunkDataSO.cs', 'HNgBTran/LevelDesign/ScriptableObjects/TrapConfigSO.cs']}
+
+Assets/Scripts/HNgBTran/LevelDesign/ScriptableObjects/ChunkDataSO.cs  [17 lines, git:2026-07-16 a227ce6]
+  class: class ChunkDataSO  base: ScriptableObject // : ScriptableObject ─æß╗â Unity biß║┐t n├│ l├á mß╗Öt asset, kh├┤ng phß║úi
+  GUID hits (44): ['Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\None.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceLayerHitsTrap00.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceLayerHitsTrap01.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceLayerHitsTrap02.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceLayerHitsTrap03.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceMixTrap.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceMovingPillarTrap01.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ChunkData\\Ice\\Chunk_IceMovingPillarTrap02.asset'] ...
+  class refs in other .cs (2 files): {'ChunkDataSO': ['HNgBTran/ChunkLevelGenerator.cs', 'HNgBTran/LevelDesign/ScriptableObjects/ZoneConfigSO.cs']}
+
+Assets/Scripts/HNgBTran/LevelDesign/ScriptableObjects/LevelProgressionSO.cs  [10 lines, git:2026-07-16 a227ce6]
+  class: class LevelProgressionSO  base: ScriptableObject
+  GUID hits (1): ['Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\LevelProgression_Main.asset']
+  class refs in other .cs (0 files): {'LevelProgressionSO': []}
+
+Assets/Scripts/HNgBTran/LevelDesign/ScriptableObjects/TrapConfigSO.cs  [13 lines, git:2026-07-16 a227ce6]
+  class: class TrapConfigSO  base: ScriptableObject
+  GUID hits (9): ['Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\TrapData\\Trap_Bomb.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\TrapData\\Trap_Cannon.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\TrapData\\Trap_IceBridge.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\TrapData\\Trap_IceLayerHit.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\TrapData\\Trap_MovingPillar.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\TrapData\\Trap_SlowIce.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\TrapData\\Trap_Snowfall.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\TrapData\\Trap_Spike.asset'] ...
+  class refs in other .cs (3 files): {'TrapConfigSO': ['HNgBTran/Traps/IceLayerHitTrap.cs', 'HNgBTran/Traps/MovingPillarTrap.cs', 'HNgBTran/Traps/SlowZoneHandler.cs']}
+
+Assets/Scripts/HNgBTran/LevelDesign/ScriptableObjects/ZoneConfigSO.cs  [15 lines, git:2026-07-16 a227ce6]
+  class: class ZoneConfigSO  base: ScriptableObject
+  GUID hits (6): ['Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ZoneData\\None.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ZoneData\\Zone_IcePortal.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ZoneData\\Zone_IcyZone.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ZoneData\\Zone_LavaPortal.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ZoneData\\Zone_LavaZone.asset', 'Assets\\Scripts\\HNgBTran\\LevelDesign\\DataObjects\\ZoneData\\Zone_PlainsZone.asset']
+  class refs in other .cs (2 files): {'ZoneConfigSO': ['HNgBTran/ChunkLevelGenerator.cs', 'HNgBTran/LevelDesign/ScriptableObjects/LevelProgressionSO.cs']}
+
+Assets/Scripts/HNgBTran/ObstacleHandler.cs  [87 lines, git:2026-07-16 3ebf714]
+  class: class ObstacleHandler  base: MonoBehaviour
+  GUID hits (2): ['Assets\\Prefabs\\Player.prefab', 'Assets\\Prefabs\\VitTroi_0.prefab']
+  class refs in other .cs (4 files): {'ObstacleHandler': ['HNgBTran/Traps/CannonBullet.cs', 'HNgBTran/Traps/ObstacleKnockback.cs', 'HNgBTran/Traps/TornadoTrap.cs', 'Managers/PlayerCollision.cs']}
+
+Assets/Scripts/HNgBTran/PlayerController_Bird_States.cs  [202 lines, git:2026-06-14 5e96a8b]
+  class: enum MoveState, class PlayerController_Bird_States  base: 
+  GUID hits (0): []
+  class refs in other .cs (0 files): {'MoveState': [], 'PlayerController_Bird_States': []}
+
+Assets/Scripts/HNgBTran/Traps/BombTrap.cs  [41 lines, git:2026-07-16 3ebf714]
+  class: class BombTrap  base: MonoBehaviour
+  GUID hits (1): ['Assets\\Prefabs\\Traps\\Bomb\\Bomb.prefab']
+  class refs in other .cs (1 files): {'BombTrap': ['Huy/GameAudioH.cs']}
+
+Assets/Scripts/HNgBTran/Traps/CannonBullet.cs  [33 lines, git:2026-07-16 a227ce6]
+  class: class CannonBullet  base: MonoBehaviour
+  GUID hits (3): ['Assets\\Prefabs\\Traps\\Cannon\\Bullet.prefab', 'Assets\\Prefabs\\Traps\\Cannon\\BulletDown.prefab', 'Assets\\Prefabs\\Traps\\Cannon\\BulletTop.prefab']
+  class refs in other .cs (2 files): {'CannonBullet': ['HNgBTran/Traps/CannonShooter.cs', 'Huy/GameAudioH.cs']}
+
+Assets/Scripts/HNgBTran/Traps/CannonShooter.cs  [33 lines, git:2026-07-16 a227ce6]
+  class: class CannonShooter  base: MonoBehaviour
+  GUID hits (2): ['Assets\\Prefabs\\Traps\\Cannon\\Cannon.prefab', 'Assets\\Prefabs\\Traps\\Cannon\\CannonNoLeg.prefab']
+  class refs in other .cs (1 files): {'CannonShooter': ['Huy/GameAudioH.cs']}
+
+Assets/Scripts/HNgBTran/Traps/IceLayerHitTrap.cs  [49 lines, git:2026-07-15 f0f343d]
+  class: class IceLayerHitTrap  base: MonoBehaviour
+  GUID hits (1): ['Assets\\Prefabs\\Traps\\IceLayerHit\\Trap_IceLayerHit01.prefab']
+  class refs in other .cs (1 files): {'IceLayerHitTrap': ['Huy/GameAudioH.cs']}
+
+Assets/Scripts/HNgBTran/Traps/LightningTrap.cs  [60 lines, git:2026-07-16 58add8a]
+  class: class LightningTrap, enum Phase  base: MonoBehaviour
+  GUID hits (1): ['Assets\\Prefabs\\Traps\\Thunder\\Thunder.prefab']
+  class refs in other .cs (2 files): {'LightningTrap': [], 'Phase': ['Lß╗úi/BossAI.cs', 'Lß╗úi/BossAI2.cs']}
+
+Assets/Scripts/HNgBTran/Traps/MovingPillarTrap.cs  [26 lines, git:2026-07-16 58add8a]
+  class: class MovingPillarTrap  base: MonoBehaviour
+  GUID hits (1): ['Assets\\Prefabs\\Traps\\MovingPillar\\Trap_MovingPillar.prefab']
+  class refs in other .cs (0 files): {'MovingPillarTrap': []}
+
+Assets/Scripts/HNgBTran/Traps/ObstacleKnockback.cs  [7 lines, git:2026-07-16 3ebf714]
+  class: class ObstacleKnockback  base: MonoBehaviour
+  GUID hits (4): ['Assets\\Prefabs\\Traps\\Bomb\\Bomb.prefab', 'Assets\\Prefabs\\Traps\\Cannon\\Bullet.prefab', 'Assets\\Prefabs\\Traps\\Cannon\\BulletDown.prefab', 'Assets\\Prefabs\\Traps\\Cannon\\BulletTop.prefab']
+  class refs in other .cs (1 files): {'ObstacleKnockback': ['HNgBTran/ObstacleHandler.cs']}
+
+Assets/Scripts/HNgBTran/Traps/ScreenEffects.cs  [79 lines, git:2026-07-16 3ebf714]
+  class: class ScreenEffects  base: MonoBehaviour
+  GUID hits (1): ['Assets\\Prefabs\\Traps\\Bomb\\Flash.prefab']
+  class refs in other .cs (1 files): {'ScreenEffects': ['HNgBTran/Traps/BombTrap.cs']}
+
+Assets/Scripts/HNgBTran/Traps/SlowZoneHandler.cs  [45 lines, git:2026-07-15 f0f343d]
+  class: class SlowZoneHandler  base: MonoBehaviour
+  GUID hits (2): ['Assets\\Prefabs\\VitTroi_0.prefab', 'Assets\\Scenes\\MapEndGame.unity']
+  class refs in other .cs (1 files): {'SlowZoneHandler': ['HNgBTran/Traps/IceLayerHitTrap.cs']}
+
+Assets/Scripts/HNgBTran/Traps/TornadoTrap.cs  [27 lines, git:2026-07-16 58add8a]
+  class: class TornadoTrap  base: MonoBehaviour
+  GUID hits (2): ['Assets\\Prefabs\\Plain\\PlainNoTrap01.prefab', 'Assets\\Prefabs\\Traps\\Tornado\\Tornado.prefab']
+  class refs in other .cs (0 files): {'TornadoTrap': []}
+
+Assets/Scripts/Huy/BossWinWatcherH.cs  [224 lines, git:2026-07-16 e925cdf]
+  class: (no class parsed)  base: 
+  GUID hits (0): []
+  class refs in other .cs (0 files): {}
+
+Assets/Scripts/Huy/EnemyDamage.cs  [29 lines, git:2026-07-16 e925cdf]
+  class: (no class parsed)  base: 
+  GUID hits (1): ['Assets\\Prefabs\\Enemy_Bat.prefab']
+  class refs in other .cs (0 files): {}
+
+Assets/Scripts/Huy/EnemyFly.cs  [23 lines, git:2026-06-18 22945c8]
+  class: class EnemyFly  base: MonoBehaviour
+  GUID hits (1): ['Assets\\Prefabs\\Enemy_Bat.prefab']
+  class refs in other .cs (0 files): {'EnemyFly': []}
+
+Assets/Scripts/Huy/GameAudioH.cs  [793 lines, git:2026-07-16 cd413b3]
+  class: class GameAudioH  base: MonoBehaviour
+  GUID hits (3): ['Assets\\Prefabs\\GameAudio Boss.prefab', 'Assets\\Prefabs\\GameAudio Map_1.prefab', 'Assets\\Prefabs\\GameAudio Map_2.prefab']
+  class refs in other .cs (1 files): {'GameAudioH': ['Lß╗úi/Door.cs']}
+
+Assets/Scripts/Huy/GameUIButtonH.cs  [36 lines, git:2026-07-09 91cffc7]
+  class: class GameUIButtonH, enum ActionType  base: MonoBehaviour
+  GUID hits (0): []
+  class refs in other .cs (0 files): {'GameUIButtonH': [], 'ActionType': []}
+
+Assets/Scripts/Huy/GameUIH.cs  [105 lines, git:2026-07-09 91cffc7]
+  class: class GameUIH  base: MonoBehaviour
+  GUID hits (0): []
+  class refs in other .cs (3 files): {'GameUIH': ['Huy/BossWinWatcherH.cs', 'Huy/GameUIButtonH.cs', 'Managers/GameManager.cs']}
+
+Assets/Scripts/Huy/PlayerInputAction.cs  [396 lines, git:2026-06-18 22945c8]
+  class: struct PlayerActions, interface IPlayerActions  base: 
+  GUID hits (0): []
+  class refs in other .cs (0 files): {'PlayerActions': [], 'IPlayerActions': []}
+
+Assets/Scripts/Huy/RandomEnable.cs  [20 lines, git:2026-06-18 22945c8]
+  class: class RandomEnable  base: MonoBehaviour
+  GUID hits (0): []
+  class refs in other .cs (0 files): {'RandomEnable': []}
+
+Assets/Scripts/Lß╗úi/BossAI.cs  [428 lines, git:2026-07-17 d6e72ea]
+  class: class BossAI  base: BossBase
+  GUID hits (1): ['Assets\\Prefabs\\Boss.prefab']
+  class refs in other .cs (3 files): {'BossAI': ['Huy/BossWinWatcherH.cs', 'Huy/GameAudioH.cs', 'Lß╗úi/Door.cs']}
+
+Assets/Scripts/Lß╗úi/BossAI2.cs  [596 lines, git:2026-07-17 d6e72ea]
+  class: class BossAI2  base: BossBase
+  GUID hits (1): ['Assets\\Prefabs\\Boss2.prefab']
+  class refs in other .cs (3 files): {'BossAI2': ['Huy/BossWinWatcherH.cs', 'Huy/GameAudioH.cs', 'Lß╗úi/Door.cs']}
+
+Assets/Scripts/Lß╗úi/BossBase.cs  [6 lines, git:2026-07-17 d6e72ea]
+  class: class BossBase  base: MonoBehaviour
+  GUID hits (0): []
+  class refs in other .cs (3 files): {'BossBase': ['Lß╗úi/BossAI.cs', 'Lß╗úi/BossAI2.cs', 'Lß╗úi/LoiPlayer.cs']}
+
+Assets/Scripts/Lß╗úi/BossMovement.cs  [23 lines, git:2026-06-29 123f1cd]
+  class: class BossMovement  base: MonoBehaviour
+  GUID hits (0): []
+  class refs in other .cs (0 files): {'BossMovement': []}
+
+Assets/Scripts/Lß╗úi/Door.cs  [79 lines, git:2026-07-17 9a3479a]
+  class: class Door  base: MonoBehaviour
+  GUID hits (5): ['Assets\\Prefabs\\congGame.prefab', 'Assets\\Prefabs\\Door.prefab', 'Assets\\Prefabs\\Lava\\LavaPortal.prefab', 'Assets\\Scenes\\BossFireScenes.unity', 'Assets\\Scenes\\BossGolemScene.unity']
+  class refs in other .cs (1 files): {'Door': ['Managers/PlayerCollision.cs']}
+
+Assets/Scripts/Lß╗úi/Enemy.cs  [284 lines, git:2026-07-07 56bc274]
+  class: class Enemy, enum State  base: MonoBehaviour
+  GUID hits (2): ['Assets\\Prefabs\\Enemy.prefab', 'Assets\\Prefabs\\Skeleton.prefab']
+  class refs in other .cs (7 files): {'Enemy': ['Lß╗úi/BossAI.cs', 'Lß╗úi/EnemyStomp.cs', 'Lß╗úi/LoiPlayer.cs', 'Lß╗úi/Projectile.cs', 'Managers/PlayerCollision.cs'], 'State': ['HNgBTran/PlayerController_Bird_States.cs', 'Managers/LeaderboardDisplay.cs']}
+
+Assets/Scripts/Lß╗úi/EnemyStomp.cs  [31 lines, git:2026-06-19 bf559f1]
+  class: class EnemyStomp  base: MonoBehaviour
+  GUID hits (2): ['Assets\\Prefabs\\Enemy.prefab', 'Assets\\Prefabs\\Skeleton.prefab']
+  class refs in other .cs (0 files): {'EnemyStomp': []}
+
+Assets/Scripts/Lß╗úi/FireBall.cs  [40 lines, git:2026-07-16 7d29bc9]
+  class: class FireBall  base: MonoBehaviour
+  GUID hits (1): ['Assets\\Prefabs\\Fireball.prefab']
+  class refs in other .cs (3 files): {'FireBall': ['Huy/GameAudioH.cs', 'Lß╗úi/BossAI.cs', 'Lß╗úi/BossAI2.cs']}
+
+Assets/Scripts/Lß╗úi/FirePillar.cs  [19 lines, git:2026-06-29 123f1cd]
+  class: class FirePillar  base: MonoBehaviour
+  GUID hits (0): []
+  class refs in other .cs (0 files): {'FirePillar': []}
+
+Assets/Scripts/Lß╗úi/LoiPlayer.cs  [411 lines, git:2026-07-17 0d2381a]
+  class: class LoiPlayer  base: MonoBehaviour
+  GUID hits (2): ['Assets\\Prefabs\\Player.prefab', 'Assets\\Scenes\\MapEndGame.unity']
+  class refs in other .cs (6 files): {'LoiPlayer': ['Huy/GameAudioH.cs', 'Lß╗úi/BossAI.cs', 'Lß╗úi/BossAI2.cs', 'Lß╗úi/FireBall.cs', 'Lß╗úi/SkillItem.cs', 'Managers/GameManager.cs']}
+
+Assets/Scripts/Lß╗úi/NPCPatrol.cs  [101 lines, git:2026-07-07 199ed77]
+  class: class NPCPatrol  base: MonoBehaviour
+  GUID hits (0): []
+  class refs in other .cs (0 files): {'NPCPatrol': []}
+
+Assets/Scripts/Lß╗úi/Projectile.cs  [52 lines, git:2026-07-08 9fb37b6]
+  class: class Projectile  base: MonoBehaviour
+  GUID hits (0): []
+  class refs in other .cs (0 files): {'Projectile': []}
+
+Assets/Scripts/Lß╗úi/SkillCooldown.cs  [66 lines, git:2026-06-29 123f1cd]
+  class: class SkillCooldown  base: MonoBehaviour
+  GUID hits (3): ['Assets\\Prefabs\\Canvas.prefab', 'Assets\\Scenes\\BossFireScenes.unity', 'Assets\\Scenes\\BossGolemScene.unity']
+  class refs in other .cs (1 files): {'SkillCooldown': ['Lß╗úi/LoiPlayer.cs']}
+
+Assets/Scripts/Lß╗úi/SkillItem.cs  [19 lines, git:2026-06-29 123f1cd]
+  class: class SkillItem  base: MonoBehaviour
+  GUID hits (1): ['Assets\\Prefabs\\SkillItem_Dash.prefab']
+  class refs in other .cs (0 files): {'SkillItem': []}
+
+Assets/Scripts/Lß╗úi/WarningLine.cs  [29 lines, git:2026-06-29 123f1cd]
+  class: class WarningLine  base: MonoBehaviour
+  GUID hits (0): []
+  class refs in other .cs (0 files): {'WarningLine': []}
+
+Assets/Scripts/Managers/CursorUI.cs  [50 lines, git:]
+  class: class CursorUI  base: MonoBehaviour
+  GUID hits (1): ['Assets\\Prefabs\\UI\\Cursor.prefab']
+  class refs in other .cs (0 files): {'CursorUI': []}
+
+Assets/Scripts/Managers/DestroyObject.cs  [18 lines, git:]
+  class: class DestroyObject  base: MonoBehaviour
+  GUID hits (4): ['Assets\\Prefabs\\VitReal.prefab', 'Assets\\Scenes\\MapEndGame.unity', 'Assets\\Scenes\\MapIce.unity', 'Assets\\Scenes\\MapLava.unity']
+  class refs in other .cs (0 files): {'DestroyObject': []}
+
+Assets/Scripts/Managers/GameManager.cs  [218 lines, git:]
+  class: class GameManager  base: MonoBehaviour
+  GUID hits (6): ['Assets\\Scenes\\BossFireScenes.unity', 'Assets\\Scenes\\BossGolemScene.unity', 'Assets\\Scenes\\MapEndGame.unity', 'Assets\\Scenes\\MapIce.unity', 'Assets\\Scenes\\MapLava.unity', 'Assets\\Scenes\\UI.unity']
+  GUID in _Recovery only: ['Assets\\_Recovery\\0.unity']
+  class refs in other .cs (12 files): {'GameManager': ['Huy/BossWinWatcherH.cs', 'Huy/GameAudioH.cs', 'Huy/GameUIH.cs', 'Lß╗úi/BossAI.cs', 'Lß╗úi/BossAI2.cs', 'Lß╗úi/Door.cs', 'Lß╗úi/LoiPlayer.cs', 'Managers/HealthManager.cs', 'Managers/PlayerCollision.cs', 'Managers/SilverCoin.cs', 'Managers/win.cs', 'Thang/movementControl/RunAndFly.cs']}
+
+Assets/Scripts/Managers/HealthManager.cs  [81 lines, git:]
+  class: class HealthManager  base: MonoBehaviour
+  GUID hits (2): ['Assets\\Prefabs\\Player.prefab', 'Assets\\Prefabs\\VitTroi_0.prefab']
+  class refs in other .cs (4 files): {'HealthManager': ['HNgBTran/ObstacleHandler.cs', 'Huy/GameAudioH.cs', 'Lß╗úi/LoiPlayer.cs', 'Thang/movementControl/RunAndFly.cs']}
+
+Assets/Scripts/Managers/LeaderBoardManager.cs  [100 lines, git:]
+  class: class LeaderboardManager  base: MonoBehaviour
+  GUID hits (3): ['Assets\\Prefabs\\UI\\LeaderBoard_scoreSend.prefab', 'Assets\\Prefabs\\UI\\LoseCanvas.prefab', 'Assets\\Prefabs\\UI\\WinningCanvas.prefab']
+  class refs in other .cs (0 files): {'LeaderboardManager': []}
+
+Assets/Scripts/Managers/LeaderboardDisplay.cs  [87 lines, git:]
+  class: class LeaderBoardDisplay  base: MonoBehaviour
+  GUID hits (2): ['Assets\\Prefabs\\UI\\LeaderBoard_Display.prefab', 'Assets\\Scenes\\UI.unity']
+  class refs in other .cs (0 files): {'LeaderBoardDisplay': []}
+
+Assets/Scripts/Managers/OpenChest.cs  [54 lines, git:]
+  class: class OpenChest  base: MonoBehaviour
+  GUID hits (0): []
+  class refs in other .cs (1 files): {'OpenChest': ['Managers/PlayerCollision.cs']}
+
+Assets/Scripts/Managers/PlayerCollision.cs  [70 lines, git:]
+  class: class PlayerCollision  base: MonoBehaviour
+  GUID hits (2): ['Assets\\Prefabs\\Player.prefab', 'Assets\\Prefabs\\VitTroi_0.prefab']
+  GUID in _Recovery only: ['Assets\\_Recovery\\0.unity']
+  class refs in other .cs (2 files): {'PlayerCollision': ['HNgBTran/Traps/CannonBullet.cs', 'HNgBTran/Traps/TornadoTrap.cs']}
+
+Assets/Scripts/Managers/ScoreHolder.cs  [20 lines, git:]
+  class: class ScoreHolder  base: MonoBehaviour
+  GUID hits (6): ['Assets\\Scenes\\BossFireScenes.unity', 'Assets\\Scenes\\BossGolemScene.unity', 'Assets\\Scenes\\MapEndGame.unity', 'Assets\\Scenes\\MapIce.unity', 'Assets\\Scenes\\MapLava.unity', 'Assets\\Scenes\\UI.unity']
+  class refs in other .cs (1 files): {'ScoreHolder': ['Managers/GameManager.cs']}
+
+Assets/Scripts/Managers/SettingsMenu.cs  [67 lines, git:]
+  class: class MinitSettings  base: MonoBehaviour
+  GUID hits (6): ['Assets\\Prefabs\\UI\\SettingCanvas.prefab', 'Assets\\Scenes\\BossFireScenes.unity', 'Assets\\Scenes\\BossGolemScene.unity', 'Assets\\Scenes\\MapEndGame.unity', 'Assets\\Scenes\\MapIce.unity', 'Assets\\Scenes\\UI.unity']
+  class refs in other .cs (0 files): {'MinitSettings': []}
+
+Assets/Scripts/Managers/SilverCoin.cs  [54 lines, git:]
+  class: class SilverCoin  base: MonoBehaviour
+  GUID hits (1): ['Assets\\Prefabs\\coin_small_silver_0.prefab']
+  class refs in other .cs (0 files): {'SilverCoin': []}
+
+Assets/Scripts/Managers/SimpleObjectPooler.cs  [44 lines, git:]
+  class: class SimpleObjectPooler  base: MonoBehaviour
+  GUID hits (3): ['Assets\\Scenes\\MapEndGame.unity', 'Assets\\Scenes\\MapIce.unity', 'Assets\\Scenes\\MapLava.unity']
+  class refs in other .cs (2 files): {'SimpleObjectPooler': ['Thang/movementControl/BirdControl.cs', 'Thang/movementControl/RunAndFly.cs']}
+
+Assets/Scripts/Managers/ToggleBackgroundHider.cs  [43 lines, git:]
+  class: class ToggleBackgroundHider  base: MonoBehaviour
+  GUID hits (1): ['Assets\\Prefabs\\UI\\SettingCanvas.prefab']
+  class refs in other .cs (0 files): {'ToggleBackgroundHider': []}
+
+Assets/Scripts/Managers/TouchKiller.cs  [17 lines, git:]
+  class: class TouchKiller  base: MonoBehaviour
+  GUID hits (0): []
+  class refs in other .cs (0 files): {'TouchKiller': []}
+
+Assets/Scripts/Managers/win.cs  [14 lines, git:]
+  class: class win  base: MonoBehaviour
+  GUID hits (1): ['Assets\\charactersSpriteSheetsPixelArt\\6 Duck\\VitTroiReal.prefab']
+  class refs in other .cs (0 files): {'win': []}
+
+Assets/Scripts/Thang/movementControl/BackGroundControl.cs  [65 lines, git:2026-06-12 ee445ae]
+  class: class BackGroundControl  base: MonoBehaviour
+  GUID hits (0): []
+  class refs in other .cs (0 files): {'BackGroundControl': []}
+
+Assets/Scripts/Thang/movementControl/BirdControl.cs  [118 lines, git:2026-06-23 0ac1a3b]
+  class: class BirdControl  base: MonoBehaviour
+  GUID hits (0): []
+  class refs in other .cs (0 files): {'BirdControl': []}
+
+Assets/Scripts/Thang/movementControl/Bullet.cs  [30 lines, git:2026-06-24 49327e6]
+  class: class Bullet  base: MonoBehaviour
+  GUID hits (0): []
+  class refs in other .cs (2 files): {'Bullet': ['HNgBTran/Traps/CannonShooter.cs', 'Managers/PlayerCollision.cs']}
+
+Assets/Scripts/Thang/movementControl/CameraFollow.cs  [21 lines, git:2026-07-16 e925cdf]
+  class: class CameraFollow  base: MonoBehaviour
+  GUID hits (3): ['Assets\\Scenes\\BossFireScenes.unity', 'Assets\\Scenes\\BossGolemScene.unity', 'Assets\\Scenes\\MapEndGame.unity']
+  class refs in other .cs (1 files): {'CameraFollow': ['Managers/GameManager.cs']}
+
+Assets/Scripts/Thang/movementControl/CameraMoveInde.cs  [17 lines, git:2026-07-07 00fc098]
+  class: class CameraMoveIndependent  base: MonoBehaviour
+  GUID hits (3): ['Assets\\Scenes\\MapEndGame.unity', 'Assets\\Scenes\\MapIce.unity', 'Assets\\Scenes\\MapLava.unity']
+  class refs in other .cs (1 files): {'CameraMoveIndependent': ['Managers/GameManager.cs']}
+
+Assets/Scripts/Thang/movementControl/DustEffect.cs  [20 lines, git:2026-06-14 5477149]
+  class: class DustEffect  base: MonoBehaviour
+  GUID hits (1): ['Assets\\charactersSpriteSheetsPixelArt\\4 Effects\\RunningDustEffect.prefab']
+  class refs in other .cs (2 files): {'DustEffect': ['Thang/movementControl/BirdControl.cs', 'Thang/movementControl/RunAndFly.cs']}
+
+Assets/Scripts/Thang/movementControl/FlyRightToLeft.cs  [18 lines, git:2026-06-11 994bd20]
+  class: class FlyRightToLeft  base: MonoBehaviour
+  GUID hits (1): ['Assets\\Prefabs\\coin_gold.prefab']
+  class refs in other .cs (0 files): {'FlyRightToLeft': []}
+
+Assets/Scripts/Thang/movementControl/MapSpawner.cs  [20 lines, git:2026-06-08 65c81f8]
+  class: class MapSpawner  base: MonoBehaviour
+  GUID hits (0): []
+  GUID in _Recovery only: ['Assets\\_Recovery\\0.unity']
+  class refs in other .cs (0 files): {'MapSpawner': []}
+
+Assets/Scripts/Thang/movementControl/NPC_Duck.cs  [18 lines, git:2026-07-07 00fc098]
+  class: class NPC_Duck  base: MonoBehaviour
+  GUID hits (1): ['Assets\\Prefabs\\VitReal.prefab']
+  class refs in other .cs (0 files): {'NPC_Duck': []}
+
+Assets/Scripts/Thang/movementControl/ObjectPooler.cs  [73 lines, git:2026-06-08 65c81f8]
+  class: class ObjectPooler, class Pool  base: MonoBehaviour
+  GUID hits (0): []
+  GUID in _Recovery only: ['Assets\\_Recovery\\0.unity']
+  class refs in other .cs (3 files): {'ObjectPooler': ['Thang/movementControl/MapSpawner.cs', 'Thang/movementControl/ObstacleMovement.cs'], 'Pool': ['Thang/movementControl/ObstacleMovement.cs']}
+
+Assets/Scripts/Thang/movementControl/ObstacleMovement.cs  [38 lines, git:2026-06-08 65c81f8]
+  class: class ObstacleMovement  base: MonoBehaviour
+  GUID hits (0): []
+  class refs in other .cs (0 files): {'ObstacleMovement': []}
+
+Assets/Scripts/Thang/movementControl/PlayerController.cs  [143 lines, git:2026-06-11 994bd20]
+  class: class PlayerController  base: MonoBehaviour
+  GUID hits (0): []
+  GUID in _Recovery only: ['Assets\\_Recovery\\0.unity']
+  class refs in other .cs (1 files): {'PlayerController': ['Thang/movementControl/BackGroundControl.cs']}
+
+Assets/Scripts/Thang/movementControl/PlayerControllerWorldShift.cs  [62 lines, git:2026-06-10 b4af81c]
+  class: class PlayerWorldShiftController_NoLayer  base: MonoBehaviour
+  GUID hits (0): []
+  class refs in other .cs (0 files): {'PlayerWorldShiftController_NoLayer': []}
+
+Assets/Scripts/Thang/movementControl/PoolItem.cs  [7 lines, git:2026-06-08 65c81f8]
+  class: class PoolItem  base: MonoBehaviour
+  GUID hits (0): []
+  class refs in other .cs (2 files): {'PoolItem': ['Thang/movementControl/ObjectPooler.cs', 'Thang/movementControl/ObstacleMovement.cs']}
+
+Assets/Scripts/Thang/movementControl/RunAndFly.cs  [251 lines, git:2026-07-16 826de58]
+  class: class RunAndFly  base: MonoBehaviour
+  GUID hits (1): ['Assets\\Prefabs\\VitTroi_0.prefab']
+  class refs in other .cs (4 files): {'RunAndFly': ['HNgBTran/Traps/IceLayerHitTrap.cs', 'HNgBTran/Traps/SlowZoneHandler.cs', 'Managers/GameManager.cs', 'Managers/HealthManager.cs']}
+
+Assets/Scripts/Thang/movementControl/Tag.cs  [8 lines, git:2026-06-06 582135d]
+  class: class Tag  base: 
+  GUID hits (0): []
+  class refs in other .cs (4 files): {'Tag': ['Huy/BossWinWatcherH.cs', 'Managers/GameManager.cs', 'Managers/PlayerCollision.cs', 'Thang/movementControl/ObjectPooler.cs']}
+
+
+=== SUMMARY: NO GUID HIT IN SCENE/PREFAB/ASSET (main, excl _Recovery) ===
+- Assets/Scripts/HNgBTran/LevelDesign/LevelDesignEnums.cs | classes=['ZoneType', 'TrapType'] | refsInOtherCS=5 | recoveryOnly=[] | git:2026-07-16 a227ce6
+- Assets/Scripts/HNgBTran/PlayerController_Bird_States.cs | classes=['MoveState', 'PlayerController_Bird_States'] | refsInOtherCS=0 | recoveryOnly=[] | git:2026-06-14 5e96a8b
+- Assets/Scripts/Huy/BossWinWatcherH.cs | classes=[] | refsInOtherCS=0 | recoveryOnly=[] | git:2026-07-16 e925cdf
+- Assets/Scripts/Huy/GameUIButtonH.cs | classes=['GameUIButtonH', 'ActionType'] | refsInOtherCS=0 | recoveryOnly=[] | git:2026-07-09 91cffc7
+- Assets/Scripts/Huy/GameUIH.cs | classes=['GameUIH'] | refsInOtherCS=3 | recoveryOnly=[] | git:2026-07-09 91cffc7
+- Assets/Scripts/Huy/PlayerInputAction.cs | classes=['PlayerActions', 'IPlayerActions'] | refsInOtherCS=0 | recoveryOnly=[] | git:2026-06-18 22945c8
+- Assets/Scripts/Huy/RandomEnable.cs | classes=['RandomEnable'] | refsInOtherCS=0 | recoveryOnly=[] | git:2026-06-18 22945c8
+- Assets/Scripts/Lß╗úi/BossBase.cs | classes=['BossBase'] | refsInOtherCS=3 | recoveryOnly=[] | git:2026-07-17 d6e72ea
+- Assets/Scripts/Lß╗úi/BossMovement.cs | classes=['BossMovement'] | refsInOtherCS=0 | recoveryOnly=[] | git:2026-06-29 123f1cd
+- Assets/Scripts/Lß╗úi/FirePillar.cs | classes=['FirePillar'] | refsInOtherCS=0 | recoveryOnly=[] | git:2026-06-29 123f1cd
+- Assets/Scripts/Lß╗úi/NPCPatrol.cs | classes=['NPCPatrol'] | refsInOtherCS=0 | recoveryOnly=[] | git:2026-07-07 199ed77
+- Assets/Scripts/Lß╗úi/Projectile.cs | classes=['Projectile'] | refsInOtherCS=0 | recoveryOnly=[] | git:2026-07-08 9fb37b6
+- Assets/Scripts/Lß╗úi/WarningLine.cs | classes=['WarningLine'] | refsInOtherCS=0 | recoveryOnly=[] | git:2026-06-29 123f1cd
+- Assets/Scripts/Managers/OpenChest.cs | classes=['OpenChest'] | refsInOtherCS=1 | recoveryOnly=[] | git:
+- Assets/Scripts/Managers/TouchKiller.cs | classes=['TouchKiller'] | refsInOtherCS=0 | recoveryOnly=[] | git:
+- Assets/Scripts/Thang/movementControl/BackGroundControl.cs | classes=['BackGroundControl'] | refsInOtherCS=0 | recoveryOnly=[] | git:2026-06-12 ee445ae
+- Assets/Scripts/Thang/movementControl/BirdControl.cs | classes=['BirdControl'] | refsInOtherCS=0 | recoveryOnly=[] | git:2026-06-23 0ac1a3b
+- Assets/Scripts/Thang/movementControl/Bullet.cs | classes=['Bullet'] | refsInOtherCS=2 | recoveryOnly=[] | git:2026-06-24 49327e6
+- Assets/Scripts/Thang/movementControl/MapSpawner.cs | classes=['MapSpawner'] | refsInOtherCS=0 | recoveryOnly=['Assets\\_Recovery\\0.unity'] | git:2026-06-08 65c81f8
+- Assets/Scripts/Thang/movementControl/ObjectPooler.cs | classes=['ObjectPooler', 'Pool'] | refsInOtherCS=3 | recoveryOnly=['Assets\\_Recovery\\0.unity'] | git:2026-06-08 65c81f8
+- Assets/Scripts/Thang/movementControl/ObstacleMovement.cs | classes=['ObstacleMovement'] | refsInOtherCS=0 | recoveryOnly=[] | git:2026-06-08 65c81f8
+- Assets/Scripts/Thang/movementControl/PlayerController.cs | classes=['PlayerController'] | refsInOtherCS=1 | recoveryOnly=['Assets\\_Recovery\\0.unity'] | git:2026-06-11 994bd20
+- Assets/Scripts/Thang/movementControl/PlayerControllerWorldShift.cs | classes=['PlayerWorldShiftController_NoLayer'] | refsInOtherCS=0 | recoveryOnly=[] | git:2026-06-10 b4af81c
+- Assets/Scripts/Thang/movementControl/PoolItem.cs | classes=['PoolItem'] | refsInOtherCS=2 | recoveryOnly=[] | git:2026-06-08 65c81f8
+- Assets/Scripts/Thang/movementControl/Tag.cs | classes=['Tag'] | refsInOtherCS=4 | recoveryOnly=[] | git:2026-06-06 582135d
+
+=== SUMMARY: HAS GUID HIT BUT NO OTHER-CS REF (normal for MonoBehaviour on prefab/scene) count ===
+- Assets/Scripts/HNgBTran/ChunkLevelGenerator.cs | hits=3
+- Assets/Scripts/HNgBTran/LevelDesign/ScriptableObjects/LevelProgressionSO.cs | hits=1
+- Assets/Scripts/HNgBTran/Traps/MovingPillarTrap.cs | hits=1
+- Assets/Scripts/HNgBTran/Traps/TornadoTrap.cs | hits=2
+- Assets/Scripts/Huy/EnemyDamage.cs | hits=1
+- Assets/Scripts/Huy/EnemyFly.cs | hits=1
+- Assets/Scripts/Lß╗úi/EnemyStomp.cs | hits=2
+- Assets/Scripts/Lß╗úi/SkillItem.cs | hits=1
+- Assets/Scripts/Managers/CursorUI.cs | hits=1
+- Assets/Scripts/Managers/DestroyObject.cs | hits=4
+- Assets/Scripts/Managers/LeaderBoardManager.cs | hits=3
+- Assets/Scripts/Managers/LeaderboardDisplay.cs | hits=2
+- Assets/Scripts/Managers/SettingsMenu.cs | hits=6
+- Assets/Scripts/Managers/SilverCoin.cs | hits=1
+- Assets/Scripts/Managers/ToggleBackgroundHider.cs | hits=1
+- Assets/Scripts/Managers/win.cs | hits=1
+- Assets/Scripts/Thang/movementControl/FlyRightToLeft.cs | hits=1
+- Assets/Scripts/Thang/movementControl/NPC_Duck.cs | hits=1
+
+=== DUPLICATE CLASS NAMES ===
+
+=== BY FOLDER ===
+3 Assets/Scripts/HNgBTran
+1 Assets/Scripts/HNgBTran/LevelDesign
+4 Assets/Scripts/HNgBTran/LevelDesign/ScriptableObjects
+10 Assets/Scripts/HNgBTran/Traps
+8 Assets/Scripts/Huy
+15 Assets/Scripts/Lß╗úi
+15 Assets/Scripts/Managers
+16 Assets/Scripts/Thang/movementControl
+
+wrote _analyze_result.json
