@@ -18,10 +18,18 @@ public class RunAndFly : MonoBehaviour
     public float outOfBoundsTimeLimit = 2f; // Thời gian tối đa ở ngoài (1 đến 2 giây)
     private float outOfBoundsTimer = 0f;
     private bool isDead = false;
-    public bool isOutOfBounds = true;
+    public bool isOutOfBounds = false;
     private float outOfBoundsPushDirection = 0f;
     public float outOfBoundsPushForce = 15f; // Lực đẩy khi ở ngoài vùng an toàn
-    public float Delay = 1.0f; // Thời gian trễ trước khi ngưng đẩy
+    public float Delay = 1.0f; // Giữ lại để tương thích Inspector cũ
+    [SerializeField] private float safeMarginX = 0.5f; // Khoảng đệm vào trong mép an toàn khi dịch chuyển về
+    [SerializeField] private float acceleration = 25f; // Gia tốc đổi vận tốc ngang mượt
+    [SerializeField] private float deceleration = 30f; // Giảm tốc mượt
+    private Vector3 lastSafePosition;
+    private bool hasSafePosition = false;
+    private bool jumpRequested = false;
+    private float currentXVelocity = 0f;
+    private HealthManager healthManager;
     [Header("Fall & Recovery Settings")]
     public float fallThresholdAngle = 10f;
     public float uprightSpeed = 5f;
@@ -49,38 +57,25 @@ public class RunAndFly : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         dustPooler = FindAnyObjectByType<SimpleObjectPooler>();
         gameManager = FindAnyObjectByType<GameManager>();
+        healthManager = GetComponent<HealthManager>();
+    }
+
+    void Start()
+    {
+        lastSafePosition = transform.position;
+        hasSafePosition = true;
+        isOutOfBounds = false;
+        currentXVelocity = moveSpeed;
     }
 
     void Update()
     {
         if (isDead) return;
-        moveInput = Input.GetAxis("Horizontal");
+        moveInput = Input.GetAxisRaw("Horizontal");
 
-        CheckOutOfBounds();
-        CheckWall();
-        // Kiểm tra xem người chơi có đang cố tình tự đi ra ngoài không
-        if (anchorTransform != null)
-        {
-            float minX = anchorTransform.position.x - maxBackwardOffset + 0.2f;
-            float maxX = anchorTransform.position.x + maxForwardOffset - 0.2f;
-            float currentX = transform.position.x;
-
-            // Nếu đang ở mép trái (sau) mà vẫn bấm lùi (moveInput < 0) -> Khóa lại không cho lùi
-            if (currentX <= minX && moveInput < 0)
-            {
-                moveInput = 0;
-            }
-            // Nếu đang ở mép phải (trước) mà vẫn bấm tiến (moveInput > 0) -> Khóa lại không cho tiến
-            if (currentX >= maxX && moveInput > 0)
-            {
-                moveInput = 0;
-            }
-        }
         if (Input.GetButtonDown("Jump"))
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
-            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
-            isGrounded = false;
+            jumpRequested = true;
         }
 
         // check đang rơi hay đang bay lên
@@ -90,23 +85,6 @@ public class RunAndFly : MonoBehaviour
             animSpeed = (1f + yVelocity) * SpeedMultiplier;
         animator.SetFloat("verticalSpeed", animSpeed);
         float horizontalSpeed = Mathf.Abs(rb.linearVelocity.x);
-
-        //*sửa
-        float currentMoveSpeed = isFacingWall ? 0f : moveSpeed;
-        float targetXVelocity = (currentMoveSpeed + (moveInput * speedAdjust)) * speedMultiplier;
-
-        if (isOutOfBounds)
-        {
-            targetXVelocity = outOfBoundsPushDirection * outOfBoundsPushForce;
-            rb.linearVelocity = new Vector2(targetXVelocity, rb.linearVelocity.y);
-        }
-
-        //! Chặn luôn vận tốc tiến về phía trước nếu đang kẹt tường
-        if (isFacingWall && targetXVelocity > 0)
-        {
-            targetXVelocity = 0f;
-        }
-        rb.linearVelocity = new Vector2(targetXVelocity, rb.linearVelocity.y);
 
         // Check tạo bụi
         if (isGrounded && horizontalSpeed > 0.5f && Time.time >= nextDustTime && dustPooler != null)
@@ -132,6 +110,68 @@ public class RunAndFly : MonoBehaviour
         updateAnimation();
         CheckAndRecoverFromFall();
     }
+
+    void FixedUpdate()
+    {
+        if (isDead) return;
+
+        CheckOutOfBounds();
+        CheckWall();
+
+        float inputX = moveInput;
+
+        // Kiểm tra xem người chơi có đang cố tình tự đi ra ngoài không
+        if (anchorTransform != null)
+        {
+            float minX = anchorTransform.position.x - maxBackwardOffset + 0.2f;
+            float maxX = anchorTransform.position.x + maxForwardOffset - 0.2f;
+            float currentX = transform.position.x;
+
+            // Nếu đang ở mép trái (sau) mà vẫn bấm lùi -> Khóa lại không cho lùi
+            if (currentX <= minX && inputX < 0)
+            {
+                inputX = 0;
+            }
+            // Nếu đang ở mép phải (trước) mà vẫn bấm tiến -> Khóa lại không cho tiến
+            if (currentX >= maxX && inputX > 0)
+            {
+                inputX = 0;
+            }
+        }
+
+        if (jumpRequested)
+        {
+            jumpRequested = false;
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+            rb.AddForce(Vector2.up * jumpForce, ForceMode2D.Impulse);
+            isGrounded = false;
+        }
+
+        float currentMoveSpeed = isFacingWall ? 0f : moveSpeed;
+        float targetXVelocity;
+        if (inputX < 0) //* Nếu đang bấm lùi, tăng tốc độ lùi thêm 5 để tránh bị kẹt tường
+        {
+            targetXVelocity = (currentMoveSpeed + (inputX * (speedAdjust + 5))) * speedMultiplier;
+        }
+        else
+        {
+            targetXVelocity = (currentMoveSpeed + (inputX * speedAdjust)) * speedMultiplier;
+        }
+        if (isOutOfBounds && outOfBoundsPushDirection != 0f)
+        {
+            targetXVelocity = outOfBoundsPushDirection * outOfBoundsPushForce;
+        }
+
+        // Chặn luôn vận tốc tiến về phía trước nếu đang kẹt tường
+        if (isFacingWall && targetXVelocity > 0)
+        {
+            targetXVelocity = 0f;
+        }
+
+        float rate = Mathf.Abs(targetXVelocity) > Mathf.Abs(currentXVelocity) ? acceleration : deceleration;
+        currentXVelocity = Mathf.MoveTowards(currentXVelocity, targetXVelocity, rate * Time.fixedDeltaTime);
+        rb.linearVelocity = new Vector2(currentXVelocity, rb.linearVelocity.y);
+    }
     private void updateAnimation()
     {
         bool isFlying = !isGrounded;
@@ -149,22 +189,52 @@ public class RunAndFly : MonoBehaviour
         // Nếu vượt quá giới hạn trước HOẶC sau
         if (currentX < minX || currentX > maxX)
         {
-            outOfBoundsTimer += Time.deltaTime;
+            outOfBoundsTimer += Time.fixedDeltaTime;
             isOutOfBounds = true;
             outOfBoundsPushDirection = currentX < minX ? 1f : -1f;
             Debug.LogWarning($"Đang ở ngoài vùng an toàn! Cảnh báo: {outOfBoundsTimeLimit - outOfBoundsTimer:F1}s còn lại!");
 
             if (outOfBoundsTimer >= outOfBoundsTimeLimit)
             {
-                Die();
+                RecoverFromOutOfBounds(minX, maxX);
             }
         }
         else
         {
-            // Nếu kịp thời quay lại vùng an toàn thì reset bộ đếm
+            // Đang trong vùng an toàn: lưu lại vị trí và reset ngay trạng thái ngoài biên
             outOfBoundsTimer = 0f;
-            StartCoroutine(StartAttractDelay());
+            isOutOfBounds = false;
             outOfBoundsPushDirection = 0f;
+            lastSafePosition = transform.position;
+            hasSafePosition = true;
+        }
+    }
+
+    private void RecoverFromOutOfBounds(float minX, float maxX)
+    {
+        outOfBoundsTimer = 0f;
+        isOutOfBounds = false;
+        outOfBoundsPushDirection = 0f;
+
+        float safeMinX = minX + safeMarginX;
+        float safeMaxX = maxX - safeMarginX;
+        float targetX = hasSafePosition
+            ? Mathf.Clamp(lastSafePosition.x, safeMinX, safeMaxX)
+            : (safeMinX + safeMaxX) * 0.5f;
+        float targetY = hasSafePosition ? lastSafePosition.y : transform.position.y;
+
+        transform.position = new Vector3(targetX, targetY, transform.position.z);
+        rb.position = new Vector2(targetX, targetY);
+        currentXVelocity = moveSpeed * speedMultiplier;
+        rb.linearVelocity = new Vector2(currentXVelocity, 0f);
+
+        if (healthManager != null)
+        {
+            healthManager.TakeDamage(1);
+        }
+        else
+        {
+            Debug.LogWarning("[RunAndFly] Không tìm thấy HealthManager để trừ máu khi ra ngoài màn hình.");
         }
     }
     void OnCollisionStay2D(Collision2D collision)
@@ -240,12 +310,4 @@ public class RunAndFly : MonoBehaviour
         Gizmos.color = Color.red;
         Gizmos.DrawLine(transform.position + Vector3.up * Y, transform.position + Vector3.up * Y + Vector3.right * wallCheckDistance);
     }
-
-    private IEnumerator StartAttractDelay()
-    {
-        yield return new WaitForSeconds(Delay);
-        isOutOfBounds = false;
-    }
-
-    
 }

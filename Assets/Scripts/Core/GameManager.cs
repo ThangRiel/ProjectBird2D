@@ -5,6 +5,7 @@ using Unity.VisualScripting;
 using UnityEngine.Assertions.Must;
 using TMPro;
 using System;
+using DG.Tweening;
 public class GameManager : MonoBehaviour
 {
     private int score = ScoreHolder.Instance != null ? ScoreHolder.Instance.score : 0;
@@ -88,7 +89,61 @@ public class GameManager : MonoBehaviour
         ScoreHolder.Instance.score += scoreValue;
         score = ScoreHolder.Instance.score;
         UpdateScoreText();
+        if (scoreValue > 0)
+        {
+            PunchScoreText();
+        }
         return;
+    }
+    private void PunchScoreText()
+    {
+        if (scoreText != null)
+        {
+            scoreText.transform.DOKill(true);
+            scoreText.transform.DOPunchScale(Vector3.one * 0.2f, 0.2f, 6, 0.6f)
+                .SetLink(scoreText.gameObject);
+        }
+        if (scoreTextTMP != null)
+        {
+            foreach (var text in scoreTextTMP)
+            {
+                if (text == null) continue;
+                text.transform.DOKill(true);
+                text.transform.DOPunchScale(Vector3.one * 0.2f, 0.2f, 6, 0.6f)
+                    .SetLink(text.gameObject);
+            }
+        }
+    }
+    private void ShowPanelWithPopup(GameObject panel)
+    {
+        if (panel == null) return;
+        panel.SetActive(true);
+        Transform t = panel.transform;
+        t.DOKill();
+        t.localScale = Vector3.one * 0.8f;
+        t.DOScale(1f, 0.3f)
+            .SetEase(Ease.OutBack)
+            .SetUpdate(true)
+            .SetLink(panel);
+    }
+    private void TriggerCameraShake(float duration = 0.25f, float strength = 0.3f)
+    {
+        Camera cam = camera != null ? camera.GetComponent<Camera>() : Camera.main;
+        if (cam == null) cam = Camera.main;
+        if (cam == null) return;
+
+        CameraFollow follow = cam.GetComponent<CameraFollow>();
+        if (follow != null && follow.enabled)
+        {
+            follow.Shake(duration, strength);
+        }
+        else
+        {
+            cam.transform.DOKill(true);
+            cam.transform.DOShakePosition(duration, new Vector3(strength, strength, 0f), 20)
+                .SetUpdate(true)
+                .SetLink(cam.gameObject);
+        }
     }
     public void UpdateScoreText()
     {
@@ -110,10 +165,8 @@ public class GameManager : MonoBehaviour
         {
             isGameOver = true;
             Time.timeScale = 0f;
-            if (gameOverUI != null)
-            {
-                gameOverUI.SetActive(true);
-            }
+            TriggerCameraShake(0.3f, 0.35f);
+            ShowPanelWithPopup(gameOverUI);
             Debug.LogError("Game Over! Mày đã thua!");
         }
     }
@@ -123,10 +176,7 @@ public class GameManager : MonoBehaviour
         {
             isGameWon = true;
             Time.timeScale = 0f;
-            if (winningUI != null)
-            {
-                winningUI.SetActive(true);
-            }
+            ShowPanelWithPopup(winningUI);
             Debug.Log("Chúc mừng! Mày đã thắng!");
 
         }

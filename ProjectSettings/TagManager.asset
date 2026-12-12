@@ -72,9 +72,6 @@ TagManager:
   - name: something
     uniqueID: 497607471
     locked: 0
-  - name: ui
-    uniqueID: 1653777789
-    locked: 0
   - name: weapons
     uniqueID: 2464034171
     locked: 0
@@ -86,6 +83,9 @@ TagManager:
     locked: 0
   - name: skill
     uniqueID: 813015021
+    locked: 0
+  - name: ui
+    uniqueID: 1653777789
     locked: 0
   m_RenderingLayers:
   - Default

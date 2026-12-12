@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using DG.Tweening;
 using UnityEngine;
 //! đã sửa để có thể thêm nhiều zone, mỗi zone có thể có nhiều chunk prefab khác nhau. Khi player đi qua mốc startX của zone tiếp theo, sẽ chuyển sang zone đó và sinh chunk từ mảng prefabs của zone mới
 // Khai báo class này để hiển thị được trong Inspector
@@ -19,8 +20,10 @@ public class ChunkLevelGenerator : MonoBehaviour
     public Camera cam;
     public float testGapX = 0f; // Khoảng cách giữa các chunk, dùng để test khi chuyển zone
     public float zoom = 1f;
+    [SerializeField] private float zoomDuration = 0.8f; // Thời gian zoom mượt khi chuyển zone
     //* thêm hàm để kiểm soát zoom
     public int MaxNumberOfZoomSessions = 4; // Số lần zoom tối đa, để tránh zoom quá nhiều
+    private float targetOrthoSize;
     [Header("Zones Setup")]
     public MapZone[] zones; // Kéo các mảng map vào đây
     private int currentZoneIndex = 0;
@@ -66,6 +69,7 @@ public class ChunkLevelGenerator : MonoBehaviour
     void Start()
     {
         if (cam == null) cam = Camera.main;
+        if (cam != null) targetOrthoSize = cam.orthographicSize;
         lastEndX = player != null ? player.position.x : 0f;
         zoneStartX = lastEndX; //* MỚI
 
@@ -101,8 +105,12 @@ public class ChunkLevelGenerator : MonoBehaviour
 
             if (cam != null && MaxNumberOfZoomSessions > 0)
             {
-                cam.orthographicSize += zoom;
-                Debug.Log($"[ChunkGen] Camera orthographicSize tăng lên: {cam.orthographicSize}");
+                targetOrthoSize += zoom;
+                cam.DOKill();
+                cam.DOOrthoSize(targetOrthoSize, zoomDuration)
+                    .SetEase(Ease.OutCubic)
+                    .SetLink(gameObject);
+                Debug.Log($"[ChunkGen] Camera orthographicSize đang zoom tới: {targetOrthoSize}");
                 MaxNumberOfZoomSessions--;
             }
         }

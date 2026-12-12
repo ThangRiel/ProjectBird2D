@@ -378,6 +378,7 @@ MonoBehaviour:
   cam: {fileID: 1286147124}
   testGapX: 0
   zoom: 1
+  zoomDuration: 0.8
   MaxNumberOfZoomSessions: 4
   zones:
   - zoneName: none
@@ -788,6 +789,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 640336937144531719, guid: b803c990eee106e4ea589f796e7089e7, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1286147124}
+    - target: {fileID: 640336937144531719, guid: b803c990eee106e4ea589f796e7089e7, type: 3}
+      propertyPath: m_RenderMode
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 997120909947730172, guid: b803c990eee106e4ea589f796e7089e7, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -908,6 +917,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: LoseCanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 8095500634122386651, guid: b803c990eee106e4ea589f796e7089e7, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 1.4716988
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -981,6 +994,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6821180073918134601, guid: f4d22a9471cafe44fbe37c1d156db6cc, type: 3}
+      propertyPath: dustPooler
+      value: 
+      objectReference: {fileID: 1380807935}
     - target: {fileID: 6821180073918134601, guid: f4d22a9471cafe44fbe37c1d156db6cc, type: 3}
       propertyPath: anchorTransform
       value: 
@@ -1294,7 +1311,6 @@ MonoBehaviour:
   scoreTextTMP:
   - {fileID: 1228574621}
   - {fileID: 1939291903}
-  gameUI: {fileID: 0}
   gameOverUI: {fileID: 1735252597}
   winningUI: {fileID: 0}
   gameSceneName: MapIce
@@ -6490,6 +6506,10 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4142242867981492036, guid: 888fde93e5b1c5247855dc1d6dd6b28f, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1286147124}
     - target: {fileID: 5206410321426429701, guid: 888fde93e5b1c5247855dc1d6dd6b28f, type: 3}
       propertyPath: m_Name
       value: SettingCanvas
@@ -6823,6 +6843,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3761344829054200899, guid: 5c8b3785da7ccec4ea04bfc7c2c24b52, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1286147124}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7250,8 +7274,8 @@ Canvas:
   m_GameObject: {fileID: 1582975137}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
-  m_Camera: {fileID: 0}
+  m_RenderMode: 1
+  m_Camera: {fileID: 1286147124}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -7261,7 +7285,7 @@ Canvas:
   m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: 1653777789
   m_SortingOrder: 0
   m_TargetDisplay: 0
 --- !u!224 &1582975141
@@ -7815,6 +7839,14 @@ PrefabInstance:
     - target: {fileID: 5633500286200514777, guid: c65acbed8a4b30b4cbd58567cbf62661, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6794734281225566647, guid: c65acbed8a4b30b4cbd58567cbf62661, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1286147124}
+    - target: {fileID: 6794734281225566647, guid: c65acbed8a4b30b4cbd58567cbf62661, type: 3}
+      propertyPath: m_RenderMode
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7389014358461641102, guid: c65acbed8a4b30b4cbd58567cbf62661, type: 3}
       propertyPath: m_AnchorMax.y

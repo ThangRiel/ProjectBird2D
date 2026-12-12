@@ -139,7 +139,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Run
   moveSpeed: 5
-  speedAdjust: 4
+  speedAdjust: 7
   jumpForce: 5
   speedMultiplier: 1
   anchorTransform: {fileID: 0}
@@ -149,6 +149,9 @@ MonoBehaviour:
   isOutOfBounds: 1
   outOfBoundsPushForce: 15
   Delay: 2.48
+  safeMarginX: 0.5
+  acceleration: 25
+  deceleration: 30
   fallThresholdAngle: 15
   uprightSpeed: 6
   SpeedMultiplier: 0.5

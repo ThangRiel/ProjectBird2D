@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -25,10 +26,30 @@ public class HealthManager : MonoBehaviour
 
         currentHealth -= damage;
         UpdateHeartsUI();
+        ShakeCamera(0.2f, 0.25f);
 
         if (currentHealth <= 0)
         {
             GameOver();
+        }
+    }
+
+    private void ShakeCamera(float duration, float strength)
+    {
+        Camera mainCam = Camera.main;
+        if (mainCam == null) return;
+
+        CameraFollow follow = mainCam.GetComponent<CameraFollow>();
+        if (follow != null && follow.enabled)
+        {
+            follow.Shake(duration, strength);
+        }
+        else
+        {
+            mainCam.transform.DOKill(true);
+            mainCam.transform.DOShakePosition(duration, new Vector3(strength, strength, 0f), 18)
+                .SetUpdate(true)
+                .SetLink(mainCam.gameObject);
         }
     }
 
