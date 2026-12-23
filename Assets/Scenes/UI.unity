@@ -762,10 +762,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Cursor
       objectReference: {fileID: 0}
-    - target: {fileID: 1410507210007876905, guid: 5c8b3785da7ccec4ea04bfc7c2c24b52, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 3502656054824399273, guid: 5c8b3785da7ccec4ea04bfc7c2c24b52, type: 3}
       propertyPath: m_Pivot.x
       value: 0
