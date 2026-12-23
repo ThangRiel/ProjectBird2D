@@ -621,19 +621,34 @@ public class GameAudioH : MonoBehaviour
 
     void WireButtonClickSounds()
     {
-        // Finds UI Buttons, including inactive panels, and adds click SFX once.
-        Button[] buttons = FindObjectsByType<Button>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        // Tìm tất cả các UI thuộc kiểu Selectable trong Scene.
+        // Selectable là lớp cha của Button, Toggle, Slider, Dropdown,...
+        Selectable[] elements = FindObjectsByType<Selectable>(
 
-        foreach (Button button in buttons)
+            // Tìm cả những UI đang bị ẩn (Inactive).
+            // Ví dụ: SettingCanvas đang tắt khi mới vào game.
+            FindObjectsInactive.Include,
+
+            // Không cần sắp xếp kết quả tìm kiếm để tiết kiệm thời gian.
+            FindObjectsSortMode.None
+        );
+
+        // Duyệt lần lượt từng UI vừa tìm được.
+        foreach (Selectable element in elements)
         {
-            if (button == null || wiredButtons.Contains(button))
-                continue;
-
-            // Add PlayButtonClick to the button's OnClick list.
-            button.onClick.AddListener(PlayButtonClick);
-
-            // Mark this button as done so the listener is not added again next Update.
-            wiredButtons.Add(button);
+            // Chỉ xử lý nếu UI này là Button, Toggle hoặc Slider.
+            // Những UI khác như Dropdown, InputField sẽ được bỏ qua.
+            if (element is Button || element is Toggle || element is Slider)
+            {
+                // Kiểm tra xem UI này đã có script UIClickSound chưa.
+                // Dấu ! nghĩa là phủ định (chưa có).
+                if (!element.TryGetComponent<UIClickSound>(out _))
+                {
+                    // Nếu chưa có thì tự động gắn script UIClickSound
+                    // vào GameObject đang chứa UI đó.
+                    element.gameObject.AddComponent<UIClickSound>();
+                }
+            }
         }
     }
 
