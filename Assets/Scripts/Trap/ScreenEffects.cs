@@ -67,7 +67,7 @@ public class ScreenEffects : MonoBehaviour
         float elapsed = 0f;
         while (elapsed < flashDuration)
         {
-            elapsed += Time.deltaTime;
+            elapsed += Time.unscaledDeltaTime; // ! Ngăn việc trắng màn khi chết ngay lúc chạm Bomb
             c.a = Mathf.Lerp(1f, 0f, elapsed / flashDuration);
             flashImage.color = c;
             yield return null;

@@ -12,10 +12,21 @@ public class InstructionController : MonoBehaviour
 
     private void Update()
     {
-        if (!isHidden && Input.GetKeyDown(KeyCode.Space))
+        if (isHidden) return;
+
+        if (Input.GetKeyDown(KeyCode.Space))
         {
-            animator.SetTrigger("Hide");
             isHidden = true;
+
+            if (transform.localPosition.y <= -3.99f)
+            {
+                gameObject.SetActive(false);
+            }
+            else
+            {
+                animator.SetTrigger("Hide");
+            }
         }
+
     }
 }

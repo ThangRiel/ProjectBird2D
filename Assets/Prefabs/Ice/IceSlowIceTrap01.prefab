@@ -3838,6 +3838,18 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1167300668882318158, guid: a83cfb652000e4b9dab1c7b32e799244, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1167300668882318158, guid: a83cfb652000e4b9dab1c7b32e799244, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1167300668882318158, guid: a83cfb652000e4b9dab1c7b32e799244, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1167300668882318158, guid: a83cfb652000e4b9dab1c7b32e799244, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -3885,9 +3897,21 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1827265484565558488, guid: a83cfb652000e4b9dab1c7b32e799244, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6294686717724122308, guid: a83cfb652000e4b9dab1c7b32e799244, type: 3}
       propertyPath: m_Name
       value: Flash
+      objectReference: {fileID: 0}
+    - target: {fileID: 6731663183246776978, guid: a83cfb652000e4b9dab1c7b32e799244, type: 3}
+      propertyPath: m_RenderMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6731663183246776978, guid: a83cfb652000e4b9dab1c7b32e799244, type: 3}
+      propertyPath: m_SortingOrder
+      value: 99
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
