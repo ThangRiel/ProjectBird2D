@@ -410,7 +410,7 @@ Canvas:
   m_GameObject: {fileID: 4690169399610061002}
   m_Enabled: 1
   serializedVersion: 3
-  m_RenderMode: 0
+  m_RenderMode: 1
   m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
@@ -488,7 +488,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6284542216668128090}
-  m_LocalRotation: {x: -0, y: -0, z: -0.007926453, w: 0.9999686}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.24999999, y: 0.24999999, z: 1}
   m_ConstrainProportionsScale: 0
@@ -498,10 +498,10 @@ RectTransform:
   - {fileID: 5337283199108291511}
   - {fileID: 2700012500853619709}
   m_Father: {fileID: 5997046482644677515}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -0.908}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 0.79992676, y: -25.9}
+  m_AnchoredPosition: {x: 0, y: -25.2}
   m_SizeDelta: {x: 393.1465, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &5749706641718873322
@@ -566,7 +566,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 112, y: 45.473}
+  m_SizeDelta: {x: 107.738, y: 43.743}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &4761647376002443026
 CanvasRenderer:
@@ -640,8 +640,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0.000061035156, y: 0}
-  m_SizeDelta: {x: 736.018, y: 248.468}
+  m_AnchoredPosition: {x: 32.636, y: 0}
+  m_SizeDelta: {x: 741.032, y: 200.48}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &8587113475850266233
 GameObject:
@@ -741,8 +741,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 71.695984, y: 41.255}
+  m_AnchoredPosition: {x: -24.555, y: 0}
+  m_SizeDelta: {x: 65.557, y: 37.723}
   m_Pivot: {x: 1, y: 1}
 --- !u!222 &405341939450053171
 CanvasRenderer:

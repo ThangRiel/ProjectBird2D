@@ -30,10 +30,6 @@ public class PlayerCollision : MonoBehaviour
         {
             // Đã có ObstacleHandler xử lý riêng, bỏ qua ở đây
             return;
-        }else if (collision.CompareTag("Switch"))
-        {
-            gameManager.SwitchController();
-            Debug.Log("Switch controller");
         }
         else if (gameManager.tag.Contains(collision.tag))
         {

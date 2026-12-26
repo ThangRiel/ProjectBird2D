@@ -559,7 +559,7 @@ public class BossAI2 : BossBase
         GameManager gameManager = FindAnyObjectByType<GameManager>();
         if (gameManager != null)
         {
-            gameManager.StopScoreTick(true);
+            // gameManager.StopScoreTick(true);
         }
     }
 

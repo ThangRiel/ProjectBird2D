@@ -9,9 +9,9 @@ using DG.Tweening;
 public class GameManager : MonoBehaviour
 {
     private int score = ScoreHolder.Instance != null ? ScoreHolder.Instance.score : 0;
-    [SerializeField] private GameObject player;
+    //[SerializeField] private GameObject player; // ! Không cần tham chiếu trực tiếp đến player
     [SerializeField] private GameObject camera;
-    [SerializeField] private float switchControllerAt = 0;
+    // [SerializeField] private float switchControllerAt = 0;
     private int scoreTickCounter = 0;
     [SerializeField] private Text scoreText;
     [SerializeField] private TMP_Text[] scoreTextTMP;
@@ -21,10 +21,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] public string MenuName = "UI";
     private bool isGameOver = false;
     private bool isGameWon = false;
-    public bool stopScoreTick = false;
+    // public bool stopScoreTick = false;
     [SerializeField] public Tag[] tags;
     public static Action OnAnyBossDied;
-    private bool isSwitchingController = false;
+    // private bool isSwitchingController = false;
 
     void Start()
     {
@@ -41,20 +41,9 @@ public class GameManager : MonoBehaviour
             if (scoreTickCounter >= 10)
             {
                 scoreTickCounter = 0;
-                if (!stopScoreTick)
-                {
-                    ScoreHolder.Instance.score += 1;
-                    score = ScoreHolder.Instance.score;
-                    UpdateScoreText();
-                }
-            }
-        }
-
-        if (player != null && camera != null && switchControllerAt != 0f && !isSwitchingController)
-        {
-            if (player.transform.position.x >= switchControllerAt)
-            {
-                SwitchController();
+                ScoreHolder.Instance.score += 1;
+                score = ScoreHolder.Instance.score;
+                UpdateScoreText();
             }
         }
     }
@@ -167,7 +156,7 @@ public class GameManager : MonoBehaviour
             Time.timeScale = 0f;
             TriggerCameraShake(0.3f, 0.35f);
             ShowPanelWithPopup(gameOverUI);
-            Debug.LogError("Game Over! Mày đã thua!");
+            Debug.LogError("Game Over! Bạn đã thua!");
         }
     }
     public void WinGame()
@@ -177,7 +166,7 @@ public class GameManager : MonoBehaviour
             isGameWon = true;
             Time.timeScale = 0f;
             ShowPanelWithPopup(winningUI);
-            Debug.Log("Chúc mừng! Mày đã thắng!");
+            Debug.Log("Chúc mừng! Bạn đã thắng!");
 
         }
     }
@@ -204,37 +193,5 @@ public class GameManager : MonoBehaviour
     public bool IsGameWon()
     {
         return isGameWon;
-    }
-
-    public void StopScoreTick(bool value)
-    {
-        stopScoreTick = value;
-    }
-
-    public void SwitchController()
-    {
-        if (player != null)
-        {
-            RunAndFly runAndFly = player.GetComponent<RunAndFly>();
-            LoiPlayer loiPlayer = player.GetComponent<LoiPlayer>();
-            if (runAndFly != null && loiPlayer != null)
-            {
-                runAndFly.enabled = !runAndFly.enabled;
-                loiPlayer.enabled = !loiPlayer.enabled;
-            }
-            isSwitchingController = true;
-        }
-        if (camera != null)
-        {
-            CameraMoveIndependent cameraMoveIndependent = camera.GetComponent<CameraMoveIndependent>();
-            CameraFollow cameraFollow = camera.GetComponent<CameraFollow>();
-            if (cameraMoveIndependent != null && cameraFollow != null)
-            {
-                cameraFollow.enabled = !cameraFollow.enabled;
-                cameraMoveIndependent.enabled = !cameraMoveIndependent.enabled;
-            }
-            isSwitchingController = true;
-        }
-        stopScoreTick = true;
     }
 }
